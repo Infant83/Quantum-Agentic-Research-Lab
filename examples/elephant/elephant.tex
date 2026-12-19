@@ -1,0 +1,192 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx,microtype}
+\usepackage{xcolor,capt-of}
+\definecolor{deepblue}{HTML}{005965}
+\usepackage[colorlinks=true,allcolors=deepblue,bookmarks=false]{hyperref}
+\hypersetup{pdftitle={Fitting an Elephant into a Refrigerator},pdfauthor={Quantum Agentic Research Lab (QARL)}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\degc}{^{\circ}}
+\newcommand{\fit}{s_{\mathrm{fit}}}
+\newcommand{\turn}{s_{\mathrm{turn}}}
+\newcommand{\ang}{\theta_0}
+\begin{document}
+\title{Fitting an Elephant into a Refrigerator}
+\author{Quantum Agentic Research Lab (QARL)}
+\noaffiliation
+\date{December 19, 2026}
+\begin{abstract}
+A square refrigerator can hold an elephant facing either of two opposite directions and still
+prevent it from turning around. We find the two critical side lengths for a rigid Fourier
+elephant. A tilt of $6.521\degc$ reduces the required side from $154.52$ to $146.43$ in
+the drawing's units. The threshold for a continuous half turn is about $171.69$. Four points on the outline
+suffice to bound the first threshold from below. Eleven samples equally spaced in the curve parameter, enough to
+reconstruct the entire elephant, give the wrong answer if one checks only the points.
+\end{abstract}
+\maketitle
+
+\emph{Open the refrigerator.}---The standard three-step solution to the elephant problem
+is to open the refrigerator, put in the elephant, and close the door. We examine the second
+step. In particular, we keep the scale of the drawing fixed. Otherwise the problem can be
+solved in the print dialog.
+
+% {C001,C002,C003}
+There is a second tradition of fitting elephants. Dyson recalled Fermi attributing to
+von Neumann the observation that four parameters would suffice for an elephant and a
+fifth would set its trunk in motion~\cite{dyson}. Mayer, Khairy, and Howard drew the
+animal with four complex numbers~\cite{mayer}. Piantadosi later encoded a set of elephant
+points in a single high-precision real number~\cite{piantadosi}. The latter curve oscillates
+rapidly between the plotted points. A refrigerator, unfortunately, also has walls between
+the plotted points.
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{fridges.pdf}
+\caption{\label{fig:fridge}Same elephant, same square of side 150.
+(a) Centering the bounding box of eleven samples equally spaced in $t$ (open circles) leaves
+the tip of the trunk outside. (b) After a counterclockwise tilt we center the full
+sampled outline. The four squares mark the points used to rule out smaller cabinets.
+The eye is decorative.}
+\end{figure}
+
+\emph{Put in the elephant.}---Our refrigerator is a square of side $s$.
+A rigid planar cutout may translate and rotate freely. Boundary contact is allowed.
+We ask about placement inside the square, leaving the door, hinges, and third dimension
+out of the model. All lengths are in the original drawing units.
+
+We take the first four entries of Table~I of Ref.~\cite{mayer}, rotate the coordinate
+frame to display the animal as in Fig.~\ref{fig:fridge}, and keep the trunk still.
+Writing $s_k=\sin(kt)$ and $c_k=\cos(kt)$, the outline $\mathbf r(t)$ is
+\begin{align}
+ x(t)&=-60c_1-30s_1+8s_2-10s_3, \notag\\
+ y(t)&=-50s_1-18s_2-12c_3+14c_5,
+ \label{eq:elephant}
+\end{align}
+where $0\le t<2\pi$. This specifies eight real coefficients and their harmonic
+indices. None is adjusted to suit the refrigerator.
+
+Let $X_\theta$ and $Y_\theta$ be the coordinates after a counterclockwise rotation by
+$\theta$. Write $\Delta f=\max_t f(t)-\min_t f(t)$. The smallest side at this angle is
+\begin{equation}
+ S(\theta)=\max\{\Delta X_\theta,\Delta Y_\theta\}.
+ \label{eq:side}
+\end{equation}
+Translation preserves each span. Conversely, centering the two coordinate ranges puts
+the whole cutout inside a square of this size. A quarter turn exchanges the spans, so
+$S$ has period $90\degc$.
+
+% {C004}
+\emph{A misleading success.}---Sample Eq.~(\ref{eq:elephant}) at $t_j=2\pi j/11$ for
+$j=0,\ldots,10$. Each coordinate has harmonics only from $-5$ to $5$. These eleven
+modes are distinct modulo 11, so a discrete Fourier transform recovers both coordinates
+in exact arithmetic. At zero tilt the sampled points require a side of only
+$147.22$. The reconstructed curve spans $154.52$ horizontally and $144.29$ vertically.
+The model is fully identified. The door still catches the trunk.
+
+% {C005}
+\emph{Four witnesses.}---We now minimize $S$. On a finer grid $t_j=2\pi j/N$ with
+$N=8192$, select points $R,L,T,B$ at indices $4789,425,6625,864$, respectively.
+These are the right, left, top, and bottom supports of the sampled outline at the
+candidate tilt. For a directed chord $P-Q$, let $X_\theta(P-Q)$ denote its rotated
+horizontal component, and similarly for $Y_\theta$. Equating the projections of
+$\mathbf a=R-L$ and $\mathbf b=T-B$ gives
+\begin{equation}
+ \tan\ang=\frac{a_x-b_y}{a_y+b_x},\qquad
+ \ang\simeq 6.521\degc.
+ \label{eq:angle}
+\end{equation}
+Both sampled spans there equal $146.426515$ to six decimals. A crossing alone could
+be a local accident. The same four points give a global check. As the elephant
+rotates, different points can take over as supports. The four we selected may
+move into the interior of the bounding box, but they remain part of the elephant.
+Any smaller box must still accommodate all four.
+
+\noindent\begin{minipage}{\linewidth}
+\captionof{table}{\label{tab:bounds}Lower bounds on $S$ from four points. The last two columns
+give the projection at the left and right endpoints of each angular interval, rounded
+to three decimals.}
+\centering\small\begin{ruledtabular}
+\begin{tabular}{lcrr}
+Interval & Projection & Left & Right\\
+\hline
+$[-45\degc,\ang]$ & $X_\theta(R-L)$ & 148.483 & 146.427\\
+$[\ang,40\degc]$ & $Y_\theta(T-B)$ & 146.427 & 148.227\\
+$[40\degc,45\degc]$ & $Y_\theta(R-B)$ & 157.517 & 162.584\\
+\end{tabular}
+\end{ruledtabular}
+\end{minipage}\par\vspace{8pt}
+
+Each signed projection in Table~\ref{tab:bounds} is bounded above by $S$. It is a
+sinusoid positive at both ends of an interval shorter than half a period. It stays
+positive throughout, and its second derivative with respect to the angle in radians is the negative of the projection. Concavity
+therefore puts its minimum at an endpoint. The three intervals cover a full period of
+$S$. The unrounded projections yield $\fit=\min_\theta S(\theta)>146.4265$.
+
+The four indices can be found cheaply. At $6\degc$ the sampled width exceeds
+the height by $1.10$ units. At $7\degc$ the height exceeds the width by $1.00$.
+Bisecting this interval and recording the four extremal indices near the crossing
+gives the points in Fig.~\ref{fig:fridge}(b). This search need only suggest a
+candidate. The lower bound uses the four points directly and so remains valid even if
+the search has overlooked other crossings. A different elephant might have a
+narrower pose at an angle where its spans are unequal.
+
+\emph{The missing trunk.}---To bound what lies between samples, write $S_N$ for the sampled version of
+Eq.~(\ref{eq:side}). From Eq.~(\ref{eq:elephant}),
+$\|\mathbf r''\|\le\sqrt{212^2+580^2}<618$.
+At each extremum the first derivative of the projected coordinate vanishes, and a
+sample lies within $\pi/N$ in $t$. Taylor's theorem applied at both ends of each span gives
+\begin{equation}
+ 0\le S(\theta)-S_N(\theta)\le 618\pi^2/N^2<0.000091.
+ \label{eq:bound}
+\end{equation}
+Evaluating at $\ang$ closes the bracket,
+$146.4265<\fit<146.4267$. Thus four well-placed points suffice to reject every
+refrigerator smaller than the lower bound. Their selection used the whole elephant.
+
+Why did eleven points fail where four succeeded? The two tests ask different
+questions. A single pair of points too far apart along one axis can veto a pose.
+To approve a pose, however, we must control every point, including the ones we
+did not sample. Equation~(\ref{eq:bound}) supplies that missing step. In the
+tilted cabinet of Fig.~\ref{fig:fridge}(b) the gap on each side is about
+$(150-146.43)/2\simeq 1.79$, comfortably larger than the sampling error. With eleven samples the same error bound is
+$618\pi^2/121\simeq 50.41$, far too large to tell the owner whether to close the door.
+
+\medskip\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{turn.pdf}
+\captionof{figure}{\label{fig:turn}Required side over one period, sampled every
+$0.05\degc$ and at $\ang$ with $N=8192$. The circle and square mark the sampled
+minimum and maximum. Shading indicates where the elephant fits below the dashed line.}
+\end{minipage}\par\vspace{8pt}
+
+% {C006}
+\emph{Turn around.}---Suppose the elephant enters facing the wrong way. Both
+$\ang$ and $\ang+180\degc$ work at $s=150$ (Fig.~\ref{fig:turn}). Any continuous path between them,
+clockwise or counterclockwise, visits every angle modulo $90\degc$.
+The coordinate extrema vary continuously under rotation by compactness.
+Centering the bounding box thus supplies a continuous path if every angle fits.
+The threshold for a half turn is
+\begin{equation}
+ \turn=\max_\theta S(\theta)
+    =\max_{t,u}\|\mathbf r(t)-\mathbf r(u)\|.
+ \label{eq:diameter}
+\end{equation}
+Indeed, no projection exceeds the longest chord, and a rotation can put that chord
+parallel to a wall.
+
+Among all $N(N-1)/2$ sampled pairs, indices 756 and 4844 give the longest chord,
+$171.691484$ to six decimals. Maximizing Eq.~(\ref{eq:bound}) over angle preserves
+the error bound. We obtain $171.6914<\turn<171.6916$. The bounds cover discretization for fixed coefficients. We use double precision
+without interval control of roundoff.
+
+\emph{Close the door.}---There is consequently a range
+$\fit\le s<\turn$ in which the elephant fits and its opposite pose fits, yet no
+continuous planar motion inside the cabinet connects the two. For a refrigerator
+of side 150, the three-step instructions need only one amendment.
+\emph{First ask the elephant which way it wants to face.}
+
+\smallskip
+\noindent\emph{Reproducibility.}---QARL provides the calculation, plotting code, and claim records with this example.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+\end{document}

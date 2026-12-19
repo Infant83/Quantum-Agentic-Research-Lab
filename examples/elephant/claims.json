@@ -1,0 +1,26 @@
+{
+  "claims": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C005",
+    "C006"
+  ],
+  "schema": "paper-workflow-local-v1",
+  "scope": "Local links and content digests only. Scientific and editorial review required.",
+  "sha256": {
+    "README.md": "a5d1163dbb80f68016ba0b8a0afccf29240edb9ccf73acb65033c22fb93bcec1",
+    "clearance.py": "4c2f8cd983020a9206c8b79537eae93694f0fb83b577d1eb29a807e8dd176785",
+    "elephant.pdf": "fde185bbf6c0394167975e4e849abca291cea637db347b15f6223a5117b5ff4f",
+    "elephant.tex": "96b656fc9aa821b275d4eaace52623875d3b6260171aaf954fe80d7f9b36e4e9",
+    "figures.py": "009d2c1fc6b646d356a6f0ead8678ddced3dd1eaa01248fcd1a1f1d7f2939e99",
+    "fridges.pdf": "4960a04a8286d725105ca636ed510501a6f6e11a742c79d1f4a4accf13396061",
+    "fridges.png": "07e1a803a5e8f606af6b89bde3935dd681653362036bc6a9ebb0a474fe0788bf",
+    "links.json": "b6e7830cac1d6e94318fda6e20a5ad0089ad88c4f13256c64bf7941b4ad1f2ed",
+    "references.bib": "4447f7f5f3174f03c1d64cef1424ad7acfd8a347fea251e39d72e23649952448",
+    "reproduce.py": "e913a95800aafe5e5aa0965dcb176b21ba9f491dec05f898191062cd1b2e7180",
+    "results.txt": "5b1581e99b1124ccf8dc6c0ed4d77e13788721d740a07f2434a487ae580a306c",
+    "turn.pdf": "020ef5c4279e9e33721b305e831890b5a06df33bb261ddbc658b620c8f921eff"
+  }
+}

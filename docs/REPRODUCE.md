@@ -2,6 +2,15 @@
 
 저장소 루트에서 실행한다. 설치 단계는 Python 3.9 이상과 표준 라이브러리만 사용한다. 중복 설치, 읽기 전용 검사, 충돌 시 기존 파일 보존, 심볼릭 링크 거부는 `python3 -m unittest discover -s tests -v`로 확인한다.
 
+## 코끼리 논문
+
+[필요 패키지와 검증 범위](../examples/elephant/README.md)를 확인한다. 매번 새 출력 폴더를 지정한다.
+
+```sh
+python3 skills/paper-workflow/scripts/packet.py examples/elephant --verify examples/elephant/claims.json
+uv run --no-project --with 'matplotlib>=3.7,<4' python examples/elephant/reproduce.py --out .build/elephant-01
+```
+
 ## 한글 가이드와 조판 예제
 
 ```sh

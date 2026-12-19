@@ -1,0 +1,177 @@
+{
+  "schema": "paper-workflow-local-v1",
+  "draft": "elephant.tex",
+  "claims": [
+    {
+      "id": "C001",
+      "kind": "source",
+      "statement": "Dyson recalls Fermi attributing the joke to von Neumann.",
+      "limits": "Recollection, not a transcript.",
+      "access": "Published essay, p. 297.",
+      "url": "https://doi.org/10.1038/427297a",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "path": "README.md",
+          "anchor": "**C001**"
+        },
+        {
+          "path": "references.bib",
+          "anchor": "10.1038/427297a"
+        }
+      ]
+    },
+    {
+      "id": "C002",
+      "kind": "source",
+      "statement": "Four complex numbers encode eight real Fourier coefficients.",
+      "limits": "Static silhouette only.",
+      "access": "Full paper, pp. 648–649, Eqs. (1) and (2), Table I.",
+      "url": "https://doi.org/10.1119/1.3254017",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "path": "README.md",
+          "anchor": "**C002**"
+        },
+        {
+          "path": "references.bib",
+          "anchor": "10.1119/1.3254017"
+        }
+      ]
+    },
+    {
+      "id": "C003",
+      "kind": "source",
+      "statement": "One high-precision parameter can encode elephant samples.",
+      "limits": "Only motivates checking between samples.",
+      "access": "Author PDF, Eq. (8) and Fig. 1.",
+      "url": "https://doi.org/10.1063/1.5031956",
+      "checked": "2026-12-19",
+      "evidence": [
+        {
+          "path": "README.md",
+          "anchor": "**C003**"
+        },
+        {
+          "path": "references.bib",
+          "anchor": "10.1063/1.5031956"
+        }
+      ]
+    },
+    {
+      "id": "C004",
+      "kind": "derivation",
+      "statement": "Eleven points pass at side 150 while the full upright curve fails.",
+      "limits": "Uniform parameter grid starting at zero.",
+      "evidence": [
+        {
+          "path": "results.txt",
+          "anchor": "eleven_points_side 147.21977235",
+          "whole_line": true
+        },
+        {
+          "path": "results.txt",
+          "anchor": "upright_width_height 154.52233559 144.29047546",
+          "whole_line": true
+        },
+        {
+          "path": "clearance.py",
+          "anchor": "def sample(n):"
+        }
+      ]
+    },
+    {
+      "id": "C005",
+      "kind": "derivation",
+      "statement": "The minimum side lies between 146.4265 and 146.4267.",
+      "limits": "Free in-plane rotation and translation. Discretization only.",
+      "evidence": [
+        {
+          "path": "results.txt",
+          "anchor": "tilt_deg 6.52098624",
+          "whole_line": true
+        },
+        {
+          "path": "results.txt",
+          "anchor": "support_indices 4789 425 6625 864",
+          "whole_line": true
+        },
+        {
+          "path": "results.txt",
+          "anchor": "span_differences_at_6_7 1.10168528 -1.00376676",
+          "whole_line": true
+        },
+        {
+          "path": "results.txt",
+          "anchor": "tilted_width_height 146.42651488 146.42651488",
+          "whole_line": true
+        },
+        {
+          "path": "results.txt",
+          "anchor": "RL 148.48275961 146.42651488",
+          "whole_line": true
+        },
+        {
+          "path": "results.txt",
+          "anchor": "TB 146.42651488 148.22704315",
+          "whole_line": true
+        },
+        {
+          "path": "results.txt",
+          "anchor": "RB 157.51672879 162.58386023",
+          "whole_line": true
+        },
+        {
+          "path": "results.txt",
+          "anchor": "fit_bracket 146.42651488 146.42660576",
+          "whole_line": true
+        },
+        {
+          "path": "results.txt",
+          "anchor": "span_error_bound 0.0000908884",
+          "whole_line": true
+        },
+        {
+          "path": "clearance.py",
+          "anchor": "def lower_bounds():"
+        }
+      ]
+    },
+    {
+      "id": "C006",
+      "kind": "derivation",
+      "statement": "The continuous half-turn threshold lies between 171.6914 and 171.6916.",
+      "limits": "Rigid planar contour, contact allowed.",
+      "evidence": [
+        {
+          "path": "results.txt",
+          "anchor": "diameter_pair 756 4844",
+          "whole_line": true
+        },
+        {
+          "path": "results.txt",
+          "anchor": "turn_bracket 171.69148376 171.69157465",
+          "whole_line": true
+        },
+        {
+          "path": "results.txt",
+          "anchor": "span_error_bound 0.0000908884",
+          "whole_line": true
+        },
+        {
+          "path": "clearance.py",
+          "anchor": "def diameter(z):"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    "figures.py",
+    "reproduce.py",
+    "fridges.pdf",
+    "fridges.png",
+    "turn.pdf",
+    "elephant.pdf"
+  ]
+}

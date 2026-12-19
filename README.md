@@ -8,6 +8,16 @@ QARL은 연구 질문 하나를 설계서, 근거 기록, 원고와 인쇄용 PD
 
 [한글 가이드 9쪽](docs/QARL-guide-ko.pdf) · [QARL 표준](skills/qarl/references/standard.md) · [연구 설계서](skills/qarl/assets/protocol.md) · [영문 조판 예제](examples/article.pdf)
 
+## 예제 논문 · 코끼리를 냉장고에 넣는 법
+
+**[Fitting an Elephant into a Refrigerator](examples/elephant/elephant.pdf)** · 영문 2쪽 · REVTeX의 PRL 2단 형식
+
+[![윤곽의 표본 11개는 모두 안에 있지만 코끝은 밖에 있다. 같은 코끼리를 6.521도 기울이면 들어간다.](examples/elephant/fridges.png)](examples/elephant/elephant.pdf)
+
+한 변이 150인 냉장고에는 코끼리를 어느 한쪽을 향하게 넣을 수도, 정반대로 넣을 수도 있다. **그런데 안에서 방향을 바꿀 수 있을까?** 푸리에 계수로 코끼리를 다시 그리고, 배치와 회전에 필요한 공간을 따로 계산했다. 직접 확인할 수 있는 두 수치는 약 146.43과 171.69다.
+
+[한글 해설과 재현 방법](examples/elephant/README.md) · [LaTeX 원고](examples/elephant/elephant.tex) · [계산](examples/elephant/clearance.py) · [도판](examples/elephant/figures.py) · [주장별 근거](examples/elephant/links.json)
+
 ## 이렇게 요청한다
 
 > QARL 표준으로 손상 네트워크의 복구 전략을 비교하는 연구를 기획하고, 논문의 첫 그림과 캡션을 작성해 줘. 아직 실험 자료는 없어.
