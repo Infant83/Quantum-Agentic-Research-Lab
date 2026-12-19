@@ -2,7 +2,17 @@
 
 **English** · [한국어](README.ko.md)
 
-QARL is a set of Codex skills for designing studies, checking scientific claims, and writing papers. You can use it to plan a quantum simulation, review a machine learning benchmark, or trace a claim about a material's properties back to the calculation behind it.
+QARL is a set of Codex skills for designing studies, checking scientific claims, and writing papers. The word *Agentic* describes how AI agents share the work of reviewing sources, checking calculations, and preparing figures.
+
+## Why “Quantum”?
+
+QARL takes its name from three research interests.
+
+- **Quantum materials** — how quantum effects give materials their electronic, magnetic, and transport properties
+- **Quantum computing** — quantum algorithms, circuits, and comparisons with classical methods
+- **Quantum chemistry and electronic structure** — quantum-mechanical calculations for molecules and solids, including density functional theory (DFT)
+
+You can use QARL in any field. Whether you’re comparing machine learning models or analyzing a survey, pick a claim in your paper and ask, **“Which result supports this sentence, and what would change the conclusion?”**
 
 [Read the example paper](examples/elephant/elephant.pdf) · [Install QARL](#install-qarl) · [Try a research task](#try-a-research-task) · [Reproduce the example](#reproduce-the-example)
 
