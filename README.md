@@ -81,6 +81,24 @@ For larger projects, QARL can divide source review, numerical checks, and figure
 
 Keep data and unpublished manuscripts in the relevant study folder. Keep credentials out of the repository.
 
+## Turn the paper into a talk
+
+For a conference, ask whether an elephant that fits facing either way can turn around inside. In a seminar, ask why eleven samples can determine the curve yet miss the tip of the trunk. In a workshop, let participants choose a refrigerator size and test their predictions. The [talk guide in Korean](docs/research-talks-ko.md) includes speaker notes, a planning sheet, and review questions for seven settings.
+
+## Check a manuscript claim
+
+The [short companion note](examples/elephant-check/paper.md) takes the numerical bounds from the paper as inputs. Can you reserve 1.78 units on each side? What if the cabinet grows to 160 units? The [claim ledger](examples/elephant-check/links.json) connects each sentence to evidence and states two integer implications.
+
+```sh
+python3 -B tools/review.py examples/elephant --verify examples/elephant/claims.json --out .build/paper-01
+python3 -B tools/review.py examples/elephant-check --out .build/check-01
+python3 -B tools/review.py .build/check-01/packet --verify .build/check-01/claims.json --out .build/check-02
+```
+
+The first command checks local evidence and file hashes (`LINKS_ONLY`). The next two require a [local Lean executable, Node.js and a pinned Rocq WebAssembly bundle](docs/REPRODUCE.md). Export `LEAN_BIN` and `ROCQ_VSIX` or pass `--lean` and `--rocq-vsix`. Each run needs a fresh output folder. These tools run from the checkout.
+
+Read `review.md` for the scope of each claim and `review.json` for the diagnostics and versions. `PROVED_FOR_SPEC` covers the generated integer statements and their concrete witnesses. Each prover must also reject a deliberately false comparison. Reviewers still need to check the geometry, numerical error, evidence and translation from prose. The [verification guide in Korean](docs/paper-verification-ko.md) walks through a counterexample and a replay.
+
 ## Reproduce the example
 
 Run these commands from the repository root. You can check the examples without installing the Codex skills.

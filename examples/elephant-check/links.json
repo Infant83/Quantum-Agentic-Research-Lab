@@ -1,0 +1,47 @@
+{
+  "schema": "paper-workflow-local-v1",
+  "draft": "paper.md",
+  "claims": [
+    {
+      "id": "C101", "kind": "derivation",
+      "statement": "Round the fit upper endpoint up and the half-turn lower endpoint down to hundredths.",
+      "limits": "The original geometric and numerical derivations are separate checks.",
+      "evidence": [
+        {"path":"bounds.txt","anchor":"fit_bracket 146.42651488 146.42660576","whole_line":true},
+        {"path":"bounds.txt","anchor":"turn_bracket 171.69148376 171.69157465","whole_line":true}
+      ]
+    },
+    {
+      "id": "C102", "kind": "formal", "theorem": "qarl_margin", "run_report": "proofs.json",
+      "statement": "The largest symmetric allowance in the conservative budget is 178 hundredths per side.",
+      "limits": "Integer allowance at fixed budget 14643, not the actual continuous optimum. The witness attains 178.",
+      "evidence": [
+        {"path":"bounds.txt","anchor":"fit_upper 14643","whole_line":true},
+        {"path":"bounds.txt","anchor":"cabinet 15000","whole_line":true}
+      ],
+      "formula": {
+        "variables": ["gap"],
+        "assume": ["0 <= gap", "gap + 14643 + gap <= 15000"],
+        "claim": "gap <= 178",
+        "witness": {"gap": 178},
+        "counterclaim": "gap <= 177"
+      }
+    },
+    {
+      "id": "C103", "kind": "formal", "theorem": "qarl_turn_deficit", "run_report": "proofs.json",
+      "statement": "Every integer requirement at least 17169 exceeds a cabinet of size 16000 by at least 1169 hundredths.",
+      "limits": "An implication for integer bounds. C101 supplies the lower bound on the continuous problem.",
+      "evidence": [
+        {"path":"bounds.txt","anchor":"turn_lower 17169","whole_line":true},
+        {"path":"bounds.txt","anchor":"larger_cabinet 16000","whole_line":true}
+      ],
+      "formula": {
+        "variables": ["required", "cabinet"],
+        "assume": ["17169 <= required", "cabinet = 16000"],
+        "claim": "cabinet + 1169 <= required",
+        "witness": {"required":17169, "cabinet":16000},
+        "counterclaim": "cabinet + 1170 <= required"
+      }
+    }
+  ]
+}

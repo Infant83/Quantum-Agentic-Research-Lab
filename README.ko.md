@@ -28,6 +28,17 @@ QARL(**퀄**)은 연구 설계와 근거 검토, 논문 집필을 돕는 Codex �
 
 [한글 해설과 재현 방법](examples/elephant/README.md) · [LaTeX 원고](examples/elephant/elephant.tex) · [계산](examples/elephant/clearance.py) · [도판](examples/elephant/figures.py) · [주장별 근거](examples/elephant/links.json)
 
+## 연구 발표와 원고 검증
+
+[행사별 발표 가이드](docs/research-talks-ko.md)는 같은 코끼리 논문을 학회·세미나·워크숍에서 다르게 설명하는 방법과 발표 기획서, 리허설 점검표를 제공한다. [짧은 산술 부록](examples/elephant-check/paper.md)은 원논문의 수치 경계를 전제로 여유와 회전 부족분을 따진다.
+
+```sh
+python3 -B tools/review.py examples/elephant --verify examples/elephant/claims.json --out .build/paper-01
+python3 -B tools/review.py examples/elephant-check --out .build/check-01
+```
+
+첫 명령은 원고와 근거 위치, 파일 해시를 대조한다(`LINKS_ONLY`). 둘째 명령은 [실행 환경](docs/REPRODUCE.md)을 준비한 뒤 두 증명기로 정수 명제와 사례를 확인한다(`PROVED_FOR_SPEC`). 저장소에서 새 출력 폴더를 지정하고 `review.md`와 `review.json`을 읽는다. [원고 검증 가이드](docs/paper-verification-ko.md)에서 반례와 재실행 방법, 사람이 검토할 범위를 확인할 수 있다.
+
 ## 이렇게 요청한다
 
 > QARL 표준으로 손상 네트워크의 복구 전략을 비교하는 연구를 기획하고, 논문의 첫 그림과 캡션을 작성해 줘. 아직 실험 자료는 없어.

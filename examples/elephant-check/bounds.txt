@@ -1,0 +1,8 @@
+QARL, Fitting an Elephant into a Refrigerator, examples/elephant/results.txt
+fit_bracket 146.42651488 146.42660576
+turn_bracket 171.69148376 171.69157465
+Conservative integer inputs in hundredths of a drawing unit
+fit_upper 14643
+turn_lower 17169
+cabinet 15000
+larger_cabinet 16000
