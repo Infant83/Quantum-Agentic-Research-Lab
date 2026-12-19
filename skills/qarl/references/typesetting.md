@@ -1,4 +1,4 @@
-# QRL 논문 조판과 인쇄 교정
+# QARL 논문 조판과 인쇄 교정
 
 **판형을 정한 뒤 그림과 수식을 그 폭에 맞춘다.** 목표 저널이 지정한 클래스, 엔진, 참고문헌 양식, 분량과 익명 심사 규정을 먼저 확인한다. 기존 원고의 빌드 방법과 저널 지침이 맞으면 그대로 쓴다. [영문 한 쪽 예제](../assets/article.tex)는 A4 단일 열에서 식과 그림을 연결하는 연습용이다.
 
@@ -15,16 +15,16 @@
 
 ## 새 폴더에서 예제 재현
 
-Python 3.9 이상과 Matplotlib 3.7 이상, pdfLaTeX가 포함된 TeX Live, Poppler가 필요하다. 사용자 스킬 세 개가 나란히 설치된 환경을 가정한다. 아래 명령은 현재 위치에 새로 만드는 `qrl-proof` 안에서만 빌드한다. 같은 이름의 폴더가 이미 있으면 중지한다.
+Python 3.9 이상과 Matplotlib 3.7 이상, pdfLaTeX가 포함된 TeX Live, Poppler가 필요하다. 사용자 스킬 세 개가 나란히 설치된 환경을 가정한다. 아래 명령은 현재 위치에 새로 만드는 `qarl-proof` 안에서만 빌드한다. 같은 이름의 폴더가 이미 있으면 중지한다.
 
 ~~~sh
 (
   set -eu
   S="${CODEX_HOME:-$HOME/.codex}/skills"
-  mkdir qrl-proof
-  cp -R "$S/paper-workflow/assets/demo" qrl-proof/study
-  cp "$S/qrl/assets/article.tex" qrl-proof/study/
-  cd qrl-proof/study
+  mkdir qarl-proof
+  cp -R "$S/paper-workflow/assets/demo" qarl-proof/study
+  cp "$S/qarl/assets/article.tex" qarl-proof/study/
+  cd qarl-proof/study
   python3 plot.py
   python3 "$S/paper-workflow/scripts/packet.py" . --seal ../claims.json
   pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error article.tex

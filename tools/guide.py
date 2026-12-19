@@ -1,4 +1,4 @@
-"""Combine the shared writing lessons and the QRL-specific chapters."""
+"""Combine the shared writing lessons and the QARL-specific chapters."""
 from pathlib import Path
 import re
 
@@ -13,7 +13,7 @@ def handbook(folder, skills, run, typeset):
     run(folder, "pdflatex", "-no-shell-escape", "-interaction=nonstopmode",
         "-halt-on-error", skills / "paper-figures/assets/apparatus.tex")
     run(folder, "xelatex", "-no-shell-escape", "-interaction=nonstopmode",
-        "-halt-on-error", skills / "qrl/assets/network-ko.tex")
+        "-halt-on-error", skills / "qarl/assets/network-ko.tex")
     lessons = sections(skills / "paper-workflow/references/handbook.md")
     intro, layout, end = sections(skills.parent / "docs/guide-ko.md")
     if len(lessons) != 7 or "## 새 작업공간에서 시작하기" not in lessons[-1][1]:
@@ -42,6 +42,6 @@ def handbook(folder, skills, run, typeset):
     if pages.count(r"\includegraphics") != 3:
         raise ValueError("Check figure links in the handbook")
     preamble = Path(__file__).with_suffix(".tex").read_text(encoding="utf-8")
-    (folder / "QRL-guide-ko.tex").write_text(preamble + pages + r"\end{document}", encoding="utf-8")
-    typeset(folder, "xelatex", "QRL-guide-ko", len(chapters))
-    print("Korean guide ready for visual review:", folder / "QRL-guide-ko.pdf")
+    (folder / "QARL-guide-ko.tex").write_text(preamble + pages + r"\end{document}", encoding="utf-8")
+    typeset(folder, "xelatex", "QARL-guide-ko", len(chapters))
+    print("Korean guide ready for visual review:", folder / "QARL-guide-ko.pdf")

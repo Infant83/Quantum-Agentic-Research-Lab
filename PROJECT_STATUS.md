@@ -1,9 +1,9 @@
-# Quantum Research Lab 1.0
+# Quantum Agentic Research Lab 1.1
 
-2026-12-19 · 개인 연구 표준과 재현용 예제
+2026-12-19 · QARL(퀄) 개인 연구 표준과 재현용 예제
 
-- [QRL](skills/qrl/SKILL.md)에서 기획, 집필, 형식 검증, 도판, 조판, 원고 검수를 선택한다. 기존 집필 및 도판 스킬의 독립 호출을 유지한다.
-- [가이드](docs/QRL-guide-ko.pdf) 9쪽과 [예제 노트](examples/article.pdf) 1쪽을 렌더링해 검수했다. 두 번의 로컬 빌드에서 영문 노트와 수치 도판이 각각 일치했다.
+- [QARL](skills/qarl/SKILL.md)에서 기획, 집필, 형식 검증, 도판, 조판, 원고 검수를 선택한다. 호출명은 `$qarl`이다. 이전 `$qrl`과 집필 및 도판 스킬의 독립 호출을 유지한다.
+- [가이드](docs/QARL-guide-ko.pdf) 9쪽과 [예제 노트](examples/article.pdf) 1쪽을 렌더링해 검수했다. 두 번의 로컬 빌드에서 영문 노트와 수치 도판이 각각 일치했다.
 - 별도 폴더에서 설치·충돌 검사를 진행했다. 예제의 산술 명제 4개와 거짓 비교에 대한 거부를 Lean 4.20.0, Rocq 9.1.0 WebAssembly로 확인했다.
 - [네트워크 설계 예제](examples/three-site/protocol.md)는 NOT_RUN이다. 세 가지 손상 조건과 두 전략의 설계, 인쇄용 도판 재현 범위만 확인했다.
 - Google 공식 PaperOrchestra 실행, 장치 실험, 과학적 결과 검증이나 학술지 투고는 이 패키지의 실행 기록에 포함되지 않는다.

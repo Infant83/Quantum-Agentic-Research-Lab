@@ -1,6 +1,8 @@
 """Exercise the CLI against disposable source and destination trees."""
+from hashlib import sha256
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -18,7 +20,7 @@ class InstallTest(unittest.TestCase):
         shutil.copyfile(Path(__file__).resolve().parents[1] / "tools/install.py", self.script)
         self.src = self.root / "skills"
         self.dest = self.root / "user skills"
-        for name in ("qrl", "paper-workflow", "paper-figures"):
+        for name in ("qarl", "qrl", "paper-workflow", "paper-figures"):
             skill = self.src / name
             (skill / "assets").mkdir(parents=True)
             (skill / "SKILL.md").write_text(name)
@@ -38,7 +40,8 @@ class InstallTest(unittest.TestCase):
         self.invoke("--dest", self.dest, "--check", status=1)
         self.assertFalse(self.dest.exists())
         self.invoke("--dest", self.dest)
-        self.assertEqual(sorted(p.name for p in self.dest.iterdir()), ["paper-figures", "paper-workflow", "qrl"])
+        self.assertEqual(sorted(p.name for p in self.dest.iterdir()),
+                         ["paper-figures", "paper-workflow", "qarl", "qrl"])
         self.assertFalse((self.dest / "qrl/__pycache__").exists())
         asset = self.dest / "qrl/assets/input"
         self.assertEqual(asset.read_bytes(), b"\x80\x00")
@@ -49,9 +52,44 @@ class InstallTest(unittest.TestCase):
 
     def test_destination_defaults(self):
         self.invoke(home=str(self.root / "codex"))
-        self.assertTrue((self.root / "codex/skills/qrl/SKILL.md").is_file())
+        self.assertTrue((self.root / "codex/skills/qarl/SKILL.md").is_file())
         self.invoke()
         self.assertTrue((self.root / ".codex/skills/qrl/SKILL.md").is_file())
+
+    def legacy_fixture(self):
+        # Pin only the temporary installer to a synthetic legacy release. No Git checkout needed.
+        old = self.dest / "qrl"
+        old.mkdir(parents=True)
+        (old / "SKILL.md").write_bytes(b"old")
+        manifest = f"{sha256(b'old').hexdigest()}  SKILL.md\n"
+        digest = sha256(manifest.encode()).hexdigest()
+        self.script.write_text(re.sub(r'^QRL_V1 = ".*"', f'QRL_V1 = "{digest}"',
+                                       self.script.read_text(), flags=re.M))
+        return old, self.root / "qrl-backup-v1.0.0"
+
+    def test_migration_is_opt_in_and_repeatable(self):
+        old, backup = self.legacy_fixture()
+        self.invoke("--dest", self.dest, status=1)
+        self.assertFalse(backup.exists())
+        self.assertEqual((old / "SKILL.md").read_bytes(), b"old")
+        self.invoke("--dest", self.dest, "--migrate-qrl")
+        self.invoke("--dest", self.dest, "--migrate-qrl")
+        self.invoke("--dest", self.dest, "--check")
+        self.assertEqual((backup / "qrl/SKILL.md").read_bytes(), b"old")
+        self.assertEqual((old / "SKILL.md").read_text(), "qrl")
+        self.assertTrue((self.dest / "qarl/SKILL.md").exists())
+
+    def test_migration_rejects_changes_and_conflicts_before_writes(self):
+        old, backup = self.legacy_fixture()
+        for extra in (old / "extra", old / "saved.pyc", self.dest / "paper-figures", backup):
+            with self.subTest(extra=extra):
+                extra.write_text("local")
+                self.invoke("--dest", self.dest, "--migrate-qrl", status=1)
+                self.assertFalse((self.dest / "qarl").exists())
+                self.assertEqual((old / "SKILL.md").read_bytes(), b"old")
+                self.assertEqual(extra.read_text(), "local")
+                extra.unlink()
+                self.assertFalse(backup.exists())
 
     def test_conflict_prevents_all_writes(self):
         skill = self.dest / "paper-figures"

@@ -1,0 +1,7 @@
+interface:
+  display_name: "QARL · Quantum Agentic Research Lab (퀄)"
+  short_description: "퀄 표준으로 연구를 기획하고 근거 검증, 논문 집필과 조판을 연결합니다"
+  default_prompt: "$qarl 표준으로 연구를 기획하고, 근거를 검증해 논문 집필과 도판 제작, 조판까지 진행해 줘."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,4 +1,4 @@
-"""Build the QRL teaching note and inspect the figure and the typeset page."""
+"""Build the QARL teaching note and inspect the figure and the typeset page."""
 import argparse
 import json
 from pathlib import Path
@@ -36,7 +36,7 @@ def rehearse(output):
     output.mkdir(parents=True)
     study = output / "study"
     shutil.copytree(WORKFLOW / "assets/demo", study, ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"))
-    shutil.copyfile(SKILLS / "qrl/assets/article.tex", study / "article.tex")
+    shutil.copyfile(SKILLS / "qarl/assets/article.tex", study / "article.tex")
     print(run(study, sys.executable, "plot.py").strip())
     typeset(study, "pdflatex", "article", 1)
     # Only modify the disposable manifest. The sources are read-only.
@@ -57,7 +57,7 @@ def rehearse(output):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out", required=True, type=Path, help="New build directory")
-    cli.add_argument("--guide", action="store_true", help="Also build the Korean QRL handbook")
+    cli.add_argument("--guide", action="store_true", help="Also build the Korean QARL handbook")
     args = cli.parse_args()
     folder = args.out.expanduser().resolve()
     try:

@@ -1,7 +1,6 @@
 interface:
-  display_name: "Quantum Research Lab (QRL)"
-  short_description: "QRL 표준으로 연구를 기획하고 논문 집필, 도판 제작과 조판을 진행합니다"
-  default_prompt: "$qrl 표준으로 연구를 기획하고, 근거를 검증해 논문 집필과 도판 제작, 조판까지 진행해 줘."
-
+  display_name: "QRL → QARL · 이전 호출명"
+  short_description: "이전 QRL 호출을 현재의 퀄 연구·집필 표준으로 연결합니다"
+  default_prompt: "$qrl 표준으로 이 논문의 근거를 검토하고 개선해 줘."
 policy:
   allow_implicit_invocation: true

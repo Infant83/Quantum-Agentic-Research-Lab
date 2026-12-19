@@ -1,6 +1,6 @@
-# QRL로 연구 계획과 첫 그림을 만드는 예제
+# QARL로 연구 계획과 첫 그림을 만드는 예제
 
-[연구 계획](protocol.md) · [그림 1](fig1.pdf) · [캡션](caption.md) · [편집 원본](../../skills/qrl/assets/network-ko.tex)
+[연구 계획](protocol.md) · [그림 1](fig1.pdf) · [캡션](caption.md) · [편집 원본](../../skills/qarl/assets/network-ko.tex)
 
 계획 상태는 **NOT_RUN**이다. 이 예제는 세 지점에서 결합의 위치를 바꾸었을 때 무엇을 비교할지 보여 준다. 그림의 굵은 선은 개입 위치를 나타낸다. 개입이 더 좋은 결과를 냈다는 뜻으로 읽을 수 없다.
 
@@ -12,7 +12,7 @@
   root="$PWD"
   mkdir -p .build
   out="$(mktemp -d .build/three-site.XXXXXX)"
-  cp skills/qrl/assets/network-ko.tex "$out/fig1.tex"
+  cp skills/qarl/assets/network-ko.tex "$out/fig1.tex"
   cp examples/three-site/check_design.py "$out/"
   cd "$out"
   xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error fig1.tex

@@ -12,7 +12,7 @@ python3 tools/rehearse.py --out .build/edition1 --guide
 - Python에 Matplotlib이 없고 uv가 있다면 `uv run --no-project --with 'matplotlib>=3.7,<4' python tools/rehearse.py --out .build/edition2 --guide`로 실행할 수 있다. 의존성 설치에는 네트워크가 필요할 수 있다.
 - `study/`에는 작업 복사본과 [영문 조판 예제](../examples/article.pdf)가 생성된다. `claims.json`은 두 주장과 아홉 파일의 연결 및 해시를 확인한다. 조판 원본과 최종 PDF는 작업 복사본의 원장에 추가한다. 원고의 의미가 근거와 일치하는지는 직접 검수한다.
 - `figure/`와 `article/`에서 각각 color.png와 gray.png를 연다. 그림은 폭 152 mm, 원고는 A4 한 쪽이다. 그림의 세 묶음을 CSV와 대조하고 식 (1), 그림 1과 캡션의 위치를 확인한다.
-- `QRL-guide-ko.pdf`는 [QRL 전용 원고](guide-ko.md)와 [집필 가이드](../skills/paper-workflow/references/handbook.md)를 결합한 9쪽짜리 교재다. 한글 네트워크 도판과 결합 모형은 TikZ로, 막대그림은 Matplotlib으로 다시 만든다. 각 쪽을 실제로 열어 본다.
+- `QARL-guide-ko.pdf`는 [QARL 전용 원고](guide-ko.md)와 [집필 가이드](../skills/paper-workflow/references/handbook.md)를 결합한 9쪽짜리 교재다. 한글 네트워크 도판과 결합 모형은 TikZ로, 막대그림은 Matplotlib으로 다시 만든다. 각 쪽을 실제로 열어 본다.
 - 구조 검사에서 경고가 있으면 작업 폴더의 로그를 먼저 읽는다. 소스와 도구 버전을 함께 기록한다. 글꼴·빌드 시간·백엔드에 따라 PDF의 바이트는 달라질 수 있다.
 
 ## 두 증명기

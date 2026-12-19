@@ -1,0 +1,23 @@
+---
+name: qarl
+description: "Quantum Agentic Research Lab (QARL, 퀄) for research design, agent-assisted manuscript writing, evidence checks, scientific figures and typesetting. Use for QARL 표준으로, 퀄 방식으로 연구 기획, 퀄로 논문 집필·그림 작성·조판 or 이 논문 퀄을 올려 줘. Limit 퀄 to research or paper context. Exclude generic quality requests in unrelated tasks."
+---
+
+# Quantum Agentic Research Lab (QARL)
+
+Recognize “QARL 표준으로 …” and “퀄로 …” in a research context. For “이 논문 퀄을 올려 줘” start from the most consequential mismatch between a claim and its evidence. Preserve the old version, correct supported issues, and recheck dependent passages, figures and layout. For a review request, report issues without editing. Answer in the requested language. Read the project's active instructions, status and actual artifacts. Keep work inside that study. Never mix private inputs across studies. Preserve the current version and follow its evidence contract. The companion skills ship beside qarl. Read them by the relative links below, or use their installed copies from the skill catalog.
+
+## Coordinate the work
+
+For a multi-part request, identify the question, claims, source versions and the requested deliverables. Split independent evidence review, numerical or formal checks and figure design when useful. Give each reviewer the relevant evidence and a concrete check, without prescribing the verdict. Reconcile conflicting results before revising. Verify the revised claim in the abstract, text, caption and final page. Report what changed and what still cannot be established. For a narrow task, perform just the relevant checks. Distinguish independent review from a single-agent self-check.
+
+## Select the work the user asked for
+
+- **Plan or design.** Read [the QARL standard](references/standard.md). Turn the research question into a discriminating comparison, a success measure, a counterexample, a viable baseline and a small test. Fill the [study brief](assets/protocol.md) in the project if useful. Label unrun work NOT_RUN. If figures are requested before data exist, provide a mechanism or protocol figure with explicit assumptions and a plan for the results panels.
+- **Write, revise or orchestrate.** Follow [paper-workflow](../paper-workflow/SKILL.md) and [roles and evidence](../paper-workflow/references/orchestration.md). If the project provides paper-orchestra-research, use its local configuration and claim ledger. Separate local roles, upstream Google software, and scientific executions. Draft from checked results or state the protocol in prospective language. Align title, abstract and conclusions with the supported scope.
+- **Math or numerical review.** Use [formal checks](../paper-workflow/references/formal.md) for mathematical claims and when requested. Match the same domain, assumptions and quantifiers in Lean and Rocq. Review axiom reports, rejected false controls and exact coverage. Check data extraction, uncertainty and physical assumptions separately. If either tool is unavailable, say which parts remain unverified. The bundled theorem files prove only their illustrative statements.
+- **Figures.** Use [paper-figures](../paper-figures/SKILL.md). Recreate the scientific comparison from traceable data. For a network, show topology, perturbation, allowed response and readout locations where appropriate. For Korean labels see the [Korean TikZ example](assets/network-ko.tex), which uses XeLaTeX, koTeX and UnDotum. Match the actual topology and variables. Choose the encoding per question. Supply editable sources, rendering, caption, numerical checks and print or grayscale review at the intended width. For a figure-only request preserve unrelated manuscript sections.
+- **Typeset.** Read [typesetting](references/typesetting.md). Prefer the supplied venue class or original manuscript toolchain. With no template, [the LaTeX note](assets/article.tex) is a worked example, never a source of study results. Rebuild references, inspect the log and rendered pages. Provide the editable source and PDF when requested. Keep textual claims unchanged in layout-only work.
+- **Review.** Follow a central sentence backwards to its evidence. Attempt to falsify the interpretation. Record the location, issue, consequence, fix and recheck. Distinguish self-review from an independent reviewer. Review-only work preserves the files.
+
+Combine only the relevant stages. For a full study, align the design first, parallelize independent checks, then reconcile the ledger with the final text, captions and proofs. Report files, decisions, checks actually run and remaining limits. A structural check cannot certify findings or authorize submission. Use only the external actions the user has authorized.
