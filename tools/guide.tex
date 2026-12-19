@@ -1,0 +1,23 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,kotex,graphicx,amsmath,amssymb,xcolor,fancyhdr,enumitem}
+\setmainhangulfont[BoldFont=UnBatangBold.ttf]{UnBatang.ttf}
+\setsanshangulfont[BoldFont=UnDotumBold.ttf]{UnDotum.ttf}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf]{lmsans10-regular.otf}
+\usepackage[unicode,colorlinks=true,urlcolor=ink,linkcolor=ink]{hyperref}
+\definecolor{ink}{HTML}{184E68}
+\definecolor{muted}{HTML}{4C5961}
+\hypersetup{pdftitle={QRL 연구 기획과 논문 작성},pdfsubject={PaperOrchestra, Lean, Rocq, Matplotlib, TikZ}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries QRL 연구 기획과 논문 작성}
+\fancyhead[R]{\sffamily\small\color{muted} PaperOrchestra \enspace / \enspace Lean \enspace / \enspace Rocq \enspace / \enspace Typesetting}
+\fancyfoot[L]{\sffamily\small\color{muted}Quantum Research Lab \enspace / \enspace QRL 1.0}
+\fancyfoot[R]{\sffamily\small\thepage\enspace / \enspace 9}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlength{\emergencystretch}{3em}
+\setlist{leftmargin=5mm,itemsep=2pt,parsep=0pt,topsep=4pt}
+\providecommand{\tightlist}{}
+\renewenvironment{quote}{\begin{list}{}{\setlength{\leftmargin}{5mm}\setlength{\rightmargin}{3mm}}\item\color{ink}}{\end{list}}
+\newcommand{\chaptertitle}[2]{\pdfbookmark[1]{#2}{s#1}\noindent{\sffamily\fontsize{19}{26}\selectfont\bfseries\textcolor{ink}{#1}\quad #2}\par\vskip 3mm}
+\newcommand{\topic}[1]{\par\addvspace{3mm}{\sffamily\bfseries\fontsize{13.5}{18}\selectfont\color{ink}#1}\par\nobreak}
+\begin{document}\fontsize{10.95}{16.8}\selectfont

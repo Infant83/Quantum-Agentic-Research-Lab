@@ -1,0 +1,6 @@
+interface:
+  display_name: "논문 집필 · Paper Workflow"
+  short_description: "PaperOrchestra 집필 절차와 Lean·Rocq 검증, 논문 도판을 연결합니다"
+  default_prompt: "$paper-workflow 스킬로 이 연구의 핵심 주장과 근거를 점검하고, 필요한 수학 검증과 도판을 반영해 논문을 작성해 줘."
+policy:
+  allow_implicit_invocation: true

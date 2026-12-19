@@ -1,0 +1,71 @@
+% Schematic only: a driven three-site chain and ideal rectangular pulses.
+% Edit channel labels and peak values to match your model. Switch times are in units of tau.
+% The wells illustrate localization. Their profile is not a measured potential.
+% Build with pdflatex -no-shell-escape apparatus.tex
+\documentclass[tikz,border=0pt,10pt]{standalone}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1mm,y=1mm,font=\small,
+  every node/.style={inner sep=0pt},
+  panel/.style={font=\bfseries,anchor=north west},
+  coupling/.style={line width=.45pt,{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}},
+  guide/.style={line width=.25pt,dash pattern=on 1.3pt off 1.6pt},
+  trace/.style={line width=.65pt}
+]
+\path[use as bounding box] (0,0) rectangle (160,38);
+
+% (a) A local drive addresses site 1. The two bonds are controllable.
+\node[panel] at (1,37) {(a)};
+\foreach \x/\i in {14/1,36/2,58/3}{
+  \begin{scope}[shift={(\x,0)}]
+    \draw[line width=.5pt] (-11,20)
+      .. controls (-7,20) and (-7,5) .. (0,5)
+      .. controls (7,5) and (7,20) .. (11,20);
+    \draw[line width=.7pt] (-4,10) -- (4,10);
+    \node at (0,13.5) {$|\i\rangle$};
+  \end{scope}
+}
+\foreach \x/\ij in {25/12,47/23}{
+  \begin{scope}[shift={(\x,0)}]
+    \draw[coupling] (-8,22.5) -- (8,22.5)
+      node[midway,above=1.2mm] {$J_{\ij}(t)$};
+  \end{scope}
+}
+\draw[decorate,decoration={snake,amplitude=.55mm,segment length=2.7mm,post length=2mm},
+  line width=.5pt,-{Stealth[length=1.6mm]}] (14,29) -- (14,16.5);
+\node at (14,32) {$\Omega_1(t)$};
+
+% (b) Time is in units of tau. Each channel is either off or at its peak.
+\node[panel] at (73,37) {(b)};
+\begin{scope}[shift={(97,0)},x=11mm]
+  % Four shared switch times in ascending order within the window (0,5).
+  \def\driveOn{1}
+  \def\bondOneOn{2}
+  \def\bondTwoOn{3}
+  \def\allOff{4}
+  \def\pulseheight{5} % graphical height in mm
+  \foreach \t in {\driveOn,\bondOneOn,\bondTwoOn,\allOff}
+    \draw[guide] (\t,6) -- (\t,{29+\pulseheight});
+  % Each row specifies baseline (mm), turn-on, turn-off, channel and peak.
+  \foreach \base/\on/\off/\channel/\peak in
+    {29/\driveOn/\bondOneOn/\Omega_1/\Omega_0,
+     19/\bondOneOn/\bondTwoOn/J_{12}/J_0,
+      9/\bondTwoOn/\allOff/J_{23}/J_0}{
+    \begin{scope}[yshift=\base mm]
+      \node[anchor=east] at (-.8,{\pulseheight/2}) {$\channel(t)$};
+      \node[left=1.5mm] at (0,\pulseheight) {$\peak$};
+      \node[left=1.5mm] at (0,0) {$0$};
+      \draw[line width=.35pt] (0,0) -- (0,\pulseheight) -- (-.06,\pulseheight);
+      \draw[trace] (0,0) -- (\on,0) -- (\on,\pulseheight)
+        -- (\off,\pulseheight) -- (\off,0) -- (5,0);
+    \end{scope}
+  }
+  \draw[line width=.4pt,-{Stealth[length=1.5mm]}] (0,6) -- (5.35,6)
+    node[right=1mm] {$t$};
+  \foreach \t/\labeltext in {0/0,1/\tau,2/2\tau,3/3\tau,4/4\tau,5/5\tau}
+    \draw (\t,6) -- (\t,5.2) node[below=1mm] {$\labeltext$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

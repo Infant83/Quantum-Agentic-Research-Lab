@@ -1,0 +1,24 @@
+---
+name: paper-workflow
+description: Plan, write, revise or review research manuscripts from traceable evidence. Use for 논문 작성·기획·개정·심사·투고 준비, PaperOrchestra-style writing, or connecting Lean and Rocq proofs, numerical checks and scientific figures to a paper. For figure-only work use paper-figures. Excludes ordinary summaries, slide creation and unrelated code verification.
+---
+
+# Research manuscript workflow
+
+Work in the requested language and target venue. Use the applicable stages only. Preserve the scope of outline-only, section-only, review-only or proof-only requests. Read project instructions and the current version before changing anything. Keep prior drafts and receipts intact. For the full method and worked Korean examples read [the writing guide](references/handbook.md).
+
+## Build an argument the reader can check
+
+1. Identify the audience, question, strongest defensible contribution, closest alternative, comparison conditions, main outcome, uncertainty and a result that would narrow the conclusion. Separate planned experiments, observations, simulations, derivations and retrospective analysis. Keep unexecuted work marked NOT_RUN.
+2. Map each core claim to a stable ID, supporting file or primary source, exact locator, scope and limitation. Distinguish a source that motivates the problem from one that supports the sentence. Preserve the independent unit, time window, denominators, negative findings and exceptional cases. Check citations against the material actually accessed.
+3. Follow [the orchestration guide](references/orchestration.md). When a workspace supplies paper-orchestra-research, read its SKILL.md and integration guide, then use its actual per-project configuration and evidence contract. Else use the portable roles and optional local ledger. Keep these workflows distinct from running Google's upstream code. A local check alone never invokes an external model.
+4. After the outline, split source review, mathematical audit, numerical replay and figure planning when they are independent. Supply scoped evidence, hypotheses and expected outputs. Reconcile discrepancies before drafting claims. Require a separate review pass that tries to falsify the strongest inference. Record whether it was independent or a self-check.
+5. For mathematical claims or explicit requests read [Lean and Rocq](references/formal.md). State the quantifiers, domain and assumptions before proving anything. When both tools are requested check the same specification in both where possible. Report different coverage, unavailable tools, failed controls and assumptions. Keep proof checking separate from testing the data bridge, model, uncertainty or empirical validity. Do not impose formal verification on qualitative or purely empirical work.
+6. For manuscript figures, locate the companion skill paper-figures in the active skill catalog and follow its SKILL.md. When unavailable use the fallback in the writing guide. Check final size, grayscale, numerical provenance and caption agreement. Avoid imposing the example's layout on new work.
+7. Draft the evidence-bearing sections first, then the introduction, discussion, abstract and title. Revise against concrete objections, align notation across text, proofs, tables and captions, then render and inspect the final files. Include a claim-to-artifact map and distinguish unresolved issues from fixed ones. If evidence overturns a claim, change the claim and all dependent panels or wording.
+
+## Handoff
+
+Report the resulting version and files, supported finding, changes, actual execution and unverified scope. Distinguish document integrity, scientific validity, authorship declarations, release rights and submission authorization. Never invent author details, access links, citations or completed experiments. Keep private project inputs out of shared skills and reusable example bundles. No external submission or upload is implied.
+
+The [synthetic worked example](assets/demo/paper.md) and its proof files are for rehearsal in a disposable copy only. For a new study start with the [working brief](assets/brief.md) or the project's own template. Use the checks appropriate to that project.

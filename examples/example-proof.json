@@ -1,0 +1,33 @@
+{
+  "scope": "Constructed Joint example only",
+  "inputs": {
+    "Joint.lean": "5e9265a9e42528c88884eda8339858f1300bfdd8443a062c370a7be271c5d158",
+    "Joint.v": "a9de3285935443b85dc8b602d0f225e90f9f95acd952e3f11898ef871440f871",
+    "rocq_demo.cjs": "8a68d91092bb73f7bed69920470ec25d58c60091263c794d156d932b2fcf7dc6",
+    "check_demo.py": "4de19a41bd8e63c1cc271445d220108a418493d9d0f282c1c7911c8e67052911"
+  },
+  "vsix_sha256": "39f682b7ba292509969e5327ff5a053b1f68266784c7c7e33a56e1c638618773",
+  "lean": {
+    "version": "Lean (version 4.20.0, x86_64-apple-darwin22.6.0, commit 77cfc4d1a4f6, Release)",
+    "assumptions": "'joint_floor' depends on axioms: [propext, Quot.sound]\n'ten_units' depends on axioms: [propext, Quot.sound]\n'sharp_case' does not depend on any axioms\n'missing_b' does not depend on any axioms",
+    "negative_diagnostic": "is false"
+  },
+  "rocq": {
+    "version": {
+      "coq": "9.1.0",
+      "ocaml": "4.12.0",
+      "coq_lsp": "0.2.4"
+    },
+    "assumptions": "Closed under the global context",
+    "names": [
+      "joint_floor",
+      "ten_units",
+      "sharp_case",
+      "missing_b",
+      "audited_proofs"
+    ],
+    "warnings": [],
+    "negative_diagnostic": "in proof sharp_case",
+    "node": "v22.14.0"
+  }
+}

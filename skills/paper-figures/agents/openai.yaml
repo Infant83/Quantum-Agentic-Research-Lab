@@ -1,0 +1,6 @@
+interface:
+  display_name: "논문 도판 · Paper Figures"
+  short_description: "Matplotlib과 TikZ로 논문 도판을 만들고 수치와 인쇄 품질을 검수합니다"
+  default_prompt: "$paper-figures 스킬로 이 연구의 원자료와 원고를 대조하고 논문용 도판을 제작해 인쇄 크기와 흑백에서 검수해 줘."
+policy:
+  allow_implicit_invocation: true

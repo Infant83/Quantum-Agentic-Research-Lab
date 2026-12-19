@@ -1,0 +1,70 @@
+% Typesetting exercise. Generate joint.pdf from the bundled tables.csv first.
+% This sample illustrates a method. Use the venue class for a submission.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,graphicx,microtype}
+\usepackage[textwidth=152mm,top=22mm,bottom=22mm]{geometry}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\intextsep}{12pt}
+% Keep ordinary pdfTeX builds stable when only the build time changes.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pdfinfo{/Title (How many cases must pass both tests?)}
+
+\begin{document}
+{\small\textsc{Quantum Research Lab (QRL)}\hfill\emph{Worked example}\par}
+\smallskip\hrule
+\vspace{12pt}
+{\LARGE\bfseries How many cases must pass both tests?\par}
+\smallskip
+Two tests examine the same ten cases. At least nine pass test~$A$ and at least
+eight pass test~$B$. Even if the individual results are unavailable, these
+totals guarantee that at least seven cases pass both tests. The same individual pass counts
+can support different overlaps, so we ask how small the overlap can be.
+
+% C001: ten_units in Joint.lean and Joint.v uses this common partition.
+\section*{Counting the overlap}
+Let $j$ count cases passing both tests, $a$ and $b$ those passing only $A$
+and only $B$, respectively, and $d$ those passing neither. These four
+nonnegative integers satisfy $j+a+b+d=10$. Each joint pass contributes
+twice to the sum of the two pass counts, while a double failure contributes
+nothing. It follows that
+\begin{equation}
+   17 \le (j+a)+(j+b) = 10+j-d
+   \quad\Longrightarrow\quad j\ge 7+d\ge 7 .
+   \label{eq:overlap}
+\end{equation}
+An equivalent check uses failures. At most one case fails $A$ and at most
+two fail $B$, so at most three distinct cases fail at least one test.
+
+% C002: I and II fix the margins. III changes the premise on B.
+\section*{Where the guarantee is tight}
+Figure~\ref{fig:examples} compares three constructed partitions.
+In example~I, $(j,a,b,d)=(7,2,1,0)$. The failures of $A$ and $B$ occur
+in distinct cases, attaining the lower bound in Eq.~\eqref{eq:overlap}.
+In example~II, one case fails both tests. The two individual pass counts
+stay fixed, yet eight cases now pass both tests. Since the overlap cannot
+exceed the smaller pass count, these are the only two possibilities when
+exactly nine pass $A$ and eight pass $B$.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=152mm]{joint.pdf}
+  \caption{Pass counts in three sets of ten cases. Open bars show $A$,
+    hatched bars show $B$, and filled bars show their overlap. Examples~I
+    and~II have identical individual pass counts. Example~III falls below
+    the required eight passes on $B$.}
+  \label{fig:examples}
+\end{figure}
+
+\textbf{Removing one assumption.}
+Example~III has $(j,a,b,d)=(6,3,1,0)$. Nine cases pass $A$, but only
+seven pass $B$. Without the lower bound on $B$, even six joint passes are
+possible.
+
+\textbf{Scope.}
+The argument requires a shared set of cases. It makes no assumption about
+independence and yields no estimate of a population probability.
+\end{document}

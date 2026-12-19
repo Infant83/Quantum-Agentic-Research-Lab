@@ -1,0 +1,48 @@
+% Planned topology only, all nonzero couplings are simultaneous from 0 to T.
+% Build in a new directory with xelatex -no-shell-escape -halt-on-error network-ko.tex
+\documentclass[tikz,border=0pt,10pt]{standalone}
+\usepackage{kotex}
+\setsanshangulfont{UnDotum.ttf}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small,
+  every node/.style={inner sep=0pt},
+  site/.style={circle,draw,minimum size=5.3mm,line width=.6pt,fill=white},
+  unchanged/.style={line width=.65pt},
+  impaired/.style={line width=.75pt,dash pattern=on 2pt off 1.45pt},
+  repaired/.style={line width=1.2pt,draw=blue!52!black},
+  marker/.style={line width=.6pt,-{Stealth[length=1.4mm]}}]
+\path[use as bounding box] (0,0) rectangle (160,44);
+\foreach \offset/\letter/\titletext/\type in {1/a/손상 후 무개입/0,54/b/전략 A\quad 결합 복원/1,107/c/전략 B\quad 우회로 추가/2}{
+  \begin{scope}[xshift=\offset mm]
+    \node[anchor=west] at (1.2,41) {(\letter)\quad\titletext};
+    \draw[unchanged] (7,25)--(26,25) node[midway,above=1.4mm] {$J$};
+    \ifnum\type=1
+      \draw[repaired] (26,25)--(45,25) node[midway,above=1.4mm,black] {$J$};
+      \node at (35.5,18) {$+\Delta J$};
+      \draw[marker] (35.5,20.2)--(35.5,23.8);
+    \else
+      \draw[impaired] (26,25)--(45,25) node[midway,above=1.4mm] {$rJ$};
+    \fi
+    \ifnum\type=2
+      \draw[repaired] (7,25) .. controls (12,12) and (40,12) .. (45,25)
+        node[midway,below=1.4mm,black] {$\Delta J$};
+    \fi
+    \node[site,fill=black,text=white] at (7,25) {1};
+    \node[site] at (26,25) {2};
+    \fill[white] (45,25) circle[radius=3.5mm];
+    \node[site] at (45,25) {3};
+    \draw[line width=.6pt] (45,25) circle[radius=3.5mm];
+    \ifnum\type=0
+      \node at (7,17) {입력 $|1\rangle$};
+      \node at (45,17) {판독 $P_3(T)$};
+    \fi
+  \end{scope}
+}
+\draw[unchanged] (2,5)--(9,5) node[anchor=west,right=1.5mm] {유지};
+\draw[impaired] (26,5)--(33,5) node[anchor=west,right=1.5mm] {손상};
+\draw[repaired] (50,5)--(57,5) node[anchor=west,right=1.5mm,black] {개입};
+\node[anchor=west] at (76,5) {$\Delta J=(1-r)J$};
+\node[anchor=east] at (158,5) {계획 모식도 \enspace $0<r<1$};
+\end{tikzpicture}
+\end{document}
