@@ -1,6 +1,6 @@
 ---
 name: qarl
-description: "Quantum Agentic Research Lab (QARL, 퀄) for research design, agent-assisted manuscript writing, evidence checks, scientific figures and typesetting. Use for QARL 표준으로, 퀄 방식으로 연구 기획, 퀄로 논문 집필·그림 작성·조판 or 이 논문 퀄을 올려 줘. Limit 퀄 to research or paper context. Exclude generic quality requests in unrelated tasks."
+description: "Quantum Agentic Research Lab (QARL, 퀄) for research planning, manuscripts, scientific figures, typesetting, evidence and Lean/Rocq checks, research talks and speaker notes. Use for 퀄로 연구 기획·논문 집필·검증, 이 논문 퀄을 올려 줘, 학회 발표·세미나·워크숍·연구 소개·논문 리뷰. Exclude unrelated quality requests and nonresearch slide decks."
 ---
 
 # Quantum Agentic Research Lab (QARL)
@@ -13,6 +13,8 @@ For a multi-part request, identify the question, claims, source versions and the
 
 ## Select the work the user asked for
 
+- **Research talks and reviews.** For a conference, seminar, workshop, tutorial, review, collaboration pitch or progress meeting, read [the audience and speaker guide](references/research-talks.md). Follow local authoring rules and venue constraints. Use the study's evidence and specify what the audience can conclude or do. Deliver the requested scope, from a plan to an editable deck with notes. When producing slides, use the available presentation tools and inspect the rendered result.
+- **Manuscript evidence and proof runs.** Follow [the portable review procedure](../paper-workflow/references/check-paper.md) for a manuscript packet or requested proof check. Run from the current project. Preserve its native workflow, paper and previous reports. Distinguish `LINKS_ONLY`, `PROVED_FOR_SPEC` and failed or unrun checks. Verify the correspondence to the prose and the scientific interpretation separately.
 - **Plan or design.** Read [the QARL standard](references/standard.md). Turn the research question into a discriminating comparison, a success measure, a counterexample, a viable baseline and a small test. Fill the [study brief](assets/protocol.md) in the project if useful. Label unrun work NOT_RUN. If figures are requested before data exist, provide a mechanism or protocol figure with explicit assumptions and a plan for the results panels.
 - **Write, revise or orchestrate.** Follow [paper-workflow](../paper-workflow/SKILL.md) and [roles and evidence](../paper-workflow/references/orchestration.md). If the project provides paper-orchestra-research, use its local configuration and claim ledger. Separate local roles, upstream Google software, and scientific executions. Draft from checked results or state the protocol in prospective language. Align title, abstract and conclusions with the supported scope.
 - **Math or numerical review.** Use [formal checks](../paper-workflow/references/formal.md) for mathematical claims and when requested. Match the same domain, assumptions and quantifiers in Lean and Rocq. Review axiom reports, rejected false controls and exact coverage. Check data extraction, uncertainty and physical assumptions separately. If either tool is unavailable, say which parts remain unverified. The bundled theorem files prove only their illustrative statements.

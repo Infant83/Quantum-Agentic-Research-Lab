@@ -1,13 +1,17 @@
 # QARL 유지 관리
 
-1. [연구 표준](../skills/qarl/references/standard.md)과 [설계서](../skills/qarl/assets/protocol.md)를 기준으로 변경 범위를 정한다. 1.1은 연구 기획부터 논문 조판까지 지원한다.
+1. [연구 표준](../skills/qarl/references/standard.md)과 [설계서](../skills/qarl/assets/protocol.md)를 기준으로 변경 범위를 정한다. 1.2에는 연구 발표와 원고 검증기까지 포함한다.
 2. 저장소에서 `python3 -m unittest discover -s tests -v`와 `python3 tools/install.py --dest .build/test-user/skills`를 실행해 새 폴더에서 시험한다. 같은 대상에 `--check`로 설치를 대조한다.
 3. [재현 절차](REPRODUCE.md)에 따라 예제와 가이드를 빌드한다. [한글 도판](../examples/three-site/README.md)의 텍스트, 흑백, 캡션을 따로 본다. 실험은 수행하지 않은 상태다. 형식 검증은 산술 예제에 한정했다.
 4. 배포 전 [배포 목록](../publication/README.md)을 검토한다. 설치 파일의 내용이 달라졌으면 기존 수정 사항을 대조하고 보존한다. 새 논문의 원본과 결과는 해당 연구 폴더에서 관리한다.
 
+## 독립 작업공간 설치 · 2026-12-20
+
+격리 설치한 `paper-workflow/scripts/check_paper.py`를 다른 연구 폴더에서 실행한다. [설치본 지침](../skills/paper-workflow/references/check-paper.md)의 명령을 사용한다. 저장소의 `tools/review.py`도 같은 실행기를 호출한다. 실행기 이동 전의 검증 기록은 핵심 코드와 도구가 일치할 때 그대로 대조할 수 있다. 발표 가이드의 설치용 사례와 저장소 상세판에서 수치와 적용 범위를 함께 확인한다.
+
 ## 발표와 원고 검증 · 2026-12-19
 
-[행사별 사례](research-talks-ko.md)의 수치와 자료 위치는 기존 코끼리 예제에서 가져왔다. 발표 시간이 실측인지 목표인지 밝힌다. [검증 안내](paper-verification-ko.md)의 세 명령은 새 출력 폴더에서 실행한다. 기대 순서는 `LINKS_ONLY`, `PROVED_FOR_SPEC`, `PROVED_FOR_SPEC`다. 생성기·판정기 변경 뒤에는 임시 사본의 C102 전제에서 14643을 14642로 바꿔 두 도구의 거부도 점검한다. 임의로 바꾼 `proofs.json`도 거부해야 한다. 정식 릴리스 및 설치 스킬과 분리된 저장소 도구다.
+[행사별 사례](research-talks-ko.md)의 수치와 자료 위치는 기존 코끼리 예제에서 가져왔다. 발표 시간이 실측인지 목표인지 밝힌다. [검증 안내](paper-verification-ko.md)의 세 명령은 새 출력 폴더에서 실행한다. 기대 순서는 `LINKS_ONLY`, `PROVED_FOR_SPEC`, `PROVED_FOR_SPEC`다. 생성기·판정기 변경 뒤에는 임시 사본의 C102 전제에서 14643을 14642로 바꿔 두 도구의 거부도 점검한다. 임의로 바꾼 `proofs.json`도 거부해야 한다.
 
 ## 코끼리 예제 · 2026-12-19
 

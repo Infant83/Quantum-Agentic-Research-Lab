@@ -1,4 +1,8 @@
-# Quantum Agentic Research Lab 1.1
+# Quantum Agentic Research Lab 1.2
+
+2026-12-20 · 작업공간 공통 설치본
+
+- [퀄 발표 지침](skills/qarl/references/research-talks.md)과 [원고 검증기](skills/paper-workflow/references/check-paper.md)를 스킬에 포함했다. 설치한 네 스킬만으로 기존 프로젝트에서 사용할 수 있다. 별도 설치 폴더에서 원고 검증과 이전 증명 기록 재실행을 확인했다. 정수 명제를 실행할 때는 로컬 증명 도구가 필요하다.
 
 2026-12-19 · QARL(퀄) 개인 연구 표준과 재현용 예제
 

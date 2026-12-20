@@ -2,7 +2,7 @@
 
 **English** · [한국어](README.ko.md)
 
-QARL is a set of Codex skills for designing studies, checking scientific claims, and writing papers. The word *Agentic* describes how AI agents share the work of reviewing sources, checking calculations, and preparing figures.
+QARL is a set of Codex skills for designing studies, checking scientific claims, writing papers and preparing research talks. The word *Agentic* describes how AI agents share the work of reviewing sources, checking calculations, and preparing figures.
 
 ## Why “Quantum”?
 
@@ -65,6 +65,17 @@ Run `python3 tools/install.py --migrate-qrl` from the new checkout. The installe
 
 Open your study folder in Codex and start a new conversation. Give QARL a concrete question, the evidence you have, and the output you want.
 
+> `$qarl` Prepare a 15-minute conference talk from the paper in this folder. Reserve three minutes for questions. Include speaker notes and mark the sources of the figures.
+
+> `$qarl` Review this draft without editing it. Run the registered integer claims through Lean and Rocq and tell me which conclusions still depend on numerical evidence.
+
+The installed [talk guide](skills/qarl/references/research-talks.md) and [manuscript checker](skills/paper-workflow/references/check-paper.md) work in existing projects. You can also run the checker from the study directory. Replace `manuscripts/v1` with the folder containing your `links.json`. Choose a new run directory each time.
+
+```sh
+S="${CODEX_HOME:-$HOME/.codex}/skills/paper-workflow"
+python3 -B "$S/scripts/check_paper.py" manuscripts/v1 --out runs/check-01
+```
+
 > `$qarl` A coupling in my three-site quantum network has weakened. Should I restore that link or spend the same coupling budget on a bypass? Design the smallest test that could distinguish the strategies. Draw the setup and write a caption. I have no simulation results yet.
 
 The [study plan](examples/three-site/protocol.md) and [diagram](examples/three-site/fig1.pdf) show what you can prepare before running a simulation. The study is marked `NOT_RUN`. The plan, [TikZ diagram](skills/qarl/assets/network-ko.tex), and [rebuild instructions](examples/three-site/README.md) are in Korean.
@@ -95,7 +106,7 @@ python3 -B tools/review.py examples/elephant-check --out .build/check-01
 python3 -B tools/review.py .build/check-01/packet --verify .build/check-01/claims.json --out .build/check-02
 ```
 
-The first command checks local evidence and file hashes (`LINKS_ONLY`). The next two require a [local Lean executable, Node.js and a pinned Rocq WebAssembly bundle](docs/REPRODUCE.md). Export `LEAN_BIN` and `ROCQ_VSIX` or pass `--lean` and `--rocq-vsix`. Each run needs a fresh output folder. These tools run from the checkout.
+The first command checks local evidence and file hashes (`LINKS_ONLY`). The next two require a [local Lean executable, Node.js and a pinned Rocq WebAssembly bundle](docs/REPRODUCE.md). Export `LEAN_BIN` and `ROCQ_VSIX` or pass `--lean` and `--rocq-vsix`. Each run needs a fresh output folder. The checkout and installed skill share the same checker.
 
 Read `review.md` for the scope of each claim and `review.json` for the diagnostics and versions. `PROVED_FOR_SPEC` covers the generated integer statements and their concrete witnesses. Each prover must also reject a deliberately false comparison. Reviewers still need to check the geometry, numerical error, evidence and translation from prose. The [verification guide in Korean](docs/paper-verification-ko.md) walks through a counterexample and a replay.
 

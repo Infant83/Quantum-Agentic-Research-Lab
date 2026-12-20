@@ -56,5 +56,6 @@ python3 "$S/scripts/packet.py" rehearsal/study --verify rehearsal/v1.json
 - 내부 초안의 문장이나 캡션 뒤에 {C001} 또는 {C001,C002}를 붙인다. 최종 배포본을 만들 때 내부 표식을 제거하고 인용과 본문 교차참조를 유지한다.
 - links.json의 draft는 초안의 상대 경로다. claims의 각 항목에 id, kind, statement, limits와 evidence를 둔다. 각 근거에는 같은 폴더 아래의 UTF-8 파일 path와 실제로 찾을 수 있는 짧은 anchor를 둔다. CSV 행처럼 한 줄 전체가 같아야 할 때는 근거에 `"whole_line": true`를 넣는다. 초안이나 원장 자체는 근거와 실행 보고서로 사용할 수 없다.
 - kind는 plan, source, record, derivation, illustration, formal 중 하나다. 계획은 evidence가 빈 목록일 수 있다. source는 url, checked, access를 추가하고 원문 판본과 위치를 별도 근거에 남긴다. formal은 theorem과 run_report를 추가하고 실제 검증 출력과 명세를 대조한다. 원자료와 별도 실행 기록이 있는 결과만 record로 둔다.
+- 정수 명제를 두 증명기에서 실행할 때는 [원고 검증 절차](check-paper.md)에 따라 `formula`를 작성하고 `run_report`를 `proofs.json`으로 지정한다. 다른 증명 체계나 프로젝트 고유의 기록은 그 프로젝트의 검사기로 확인한다.
 - artifacts에는 그림 등 추가로 해시를 남길 로컬 파일만 나열한다. 예제처럼 초안에 `![설명](joint.pdf)` 형태로 삽입한 단순 경로는 등록 여부를 검사한다. 공백이나 괄호가 든 경로, 참조식과 LaTeX의 도판 연결은 직접 대조한다. 상위 경로, 숨김 파일과 심볼릭 링크는 지원하지 않는다. 허용 범위를 확인하고 비공개 원본은 해당 프로젝트의 접근 통제 아래 보관한다.
 - packet.py는 ID, 위치, 짧은 근거 문자열과 파일 해시를 검사한다. --seal은 새 기록만 작성한다. --verify는 저장된 해시와 **현재 파일**을 비교한다. 이 기능은 복사본 보관, 의미 일치, 서명, 인용의 타당성, 증명 실행 또는 투고 심사가 아니다. 새 판본은 별도 기록으로 남긴다.

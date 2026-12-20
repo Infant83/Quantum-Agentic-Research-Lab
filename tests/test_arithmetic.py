@@ -3,7 +3,8 @@ from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import unittest
 
-spec = spec_from_file_location("arithmetic", Path(__file__).resolve().parents[1] / "tools/arithmetic.py")
+spec = spec_from_file_location("arithmetic", Path(__file__).resolve().parents[1] /
+                               "skills/paper-workflow/scripts/arithmetic.py")
 arith = module_from_spec(spec)
 spec.loader.exec_module(arith)
 

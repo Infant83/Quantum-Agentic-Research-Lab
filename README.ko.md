@@ -4,7 +4,7 @@
 
 **“이 논문, 퀄 좀 올려 줘.”**
 
-QARL(**퀄**)은 연구 설계와 근거 검토, 논문 집필을 돕는 Codex 스킬 모음이다. 이름의 *Agentic*은 AI 에이전트들이 문헌 검토, 수치 검증, 도판 제작을 나눠 맡는 방식을 뜻한다.
+QARL(**퀄**)은 연구 설계와 근거 검토, 논문 집필과 발표 준비를 돕는 Codex 스킬 모음이다. 이름의 *Agentic*은 AI 에이전트들이 문헌 검토, 수치 검증, 도판 제작을 나눠 맡는 방식을 뜻한다.
 
 ## 왜 이름에 ‘Quantum’을 붙였을까?
 
@@ -29,6 +29,13 @@ QARL(**퀄**)은 연구 설계와 근거 검토, 논문 집필을 돕는 Codex �
 [한글 해설과 재현 방법](examples/elephant/README.md) · [LaTeX 원고](examples/elephant/elephant.tex) · [계산](examples/elephant/clearance.py) · [도판](examples/elephant/figures.py) · [주장별 근거](examples/elephant/links.json)
 
 ## 연구 발표와 원고 검증
+
+스킬을 설치하면 기존 작업공간에서 “퀄로 이 논문을 대학원 세미나 15분 발표로 구성하고 노트를 써 줘”라고 요청할 수 있다. [발표 구성](skills/qarl/references/research-talks.md)과 [원고 검증](skills/paper-workflow/references/check-paper.md)은 설치본에 포함된다. 직접 실행할 때는 현재 프로젝트에 있는 `links.json` 폴더와 새 실행 경로를 지정한다.
+
+```sh
+S="${CODEX_HOME:-$HOME/.codex}/skills/paper-workflow"
+python3 -B "$S/scripts/check_paper.py" manuscripts/v1 --out runs/check-01
+```
 
 [행사별 발표 가이드](docs/research-talks-ko.md)는 같은 코끼리 논문을 학회·세미나·워크숍에서 다르게 설명하는 방법과 발표 기획서, 리허설 점검표를 제공한다. [짧은 산술 부록](examples/elephant-check/paper.md)은 원논문의 수치 경계를 전제로 여유와 회전 부족분을 따진다.
 
