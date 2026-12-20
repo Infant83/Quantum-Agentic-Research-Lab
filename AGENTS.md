@@ -1,5 +1,9 @@
 # Quantum Agentic Research Lab
 
+For an installation or installation check, follow [INSTALL.md](INSTALL.md). Use the bundled installer, preserve existing skills and report the result. No study setup or example build is needed for installation.
+
+## Maintaining QARL
+
 Maintain the reusable research standard in this repository. Read PROJECT_STATUS.md, docs/SESSION_HANDOFF.md and docs/DECISIONS.md and check Git status first.
 
 - Use skills/qarl/SKILL.md for the entry point. Keep both companion skill names usable. Work on source files here. Rehearse in a fresh ignored .build/ folder, preserving existing user skills and study artifacts.

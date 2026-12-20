@@ -1,6 +1,7 @@
 """Install QARL, its QRL alias and both companion skills without overwriting local work."""
 import argparse
 from hashlib import sha256
+import json
 import os
 from pathlib import Path
 import sys
@@ -40,39 +41,34 @@ def matches_legacy(root):
     return sha256(manifest.encode()).hexdigest() == QRL_V1
 
 
-def main():
-    default = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "skills"
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--dest", type=Path, default=default, help="Skills directory (default: CODEX_HOME/skills)")
-    mode = cli.add_mutually_exclusive_group()
-    mode.add_argument("--check", action="store_true", help="Compare only, exit 1 if missing or different")
-    mode.add_argument("--migrate-qrl", action="store_true",
-                      help="Back up pristine QRL 1.0.0 beside the skills directory and install QARL")
-    args = cli.parse_args()
-    dest = args.dest.expanduser()
+def install(dest, args, report):
+    """Inspect the whole bundle before writing. A successful install includes a readback."""
     if SOURCE.is_symlink() or dest.is_symlink() or (dest.exists() and not dest.is_dir()):
         raise ValueError("Use regular source and destination directories")
-    missing = {}
-    conflict = False
+    states = report["skills"]
+    sources = {}
     legacy = None
     for name in NAMES:
         files = snapshot(SOURCE / name)
         if not files.get(Path("SKILL.md")):
             raise ValueError(f"Missing SKILL.md for {name}")
+        sources[name] = files
         target = dest / name
         if not target.exists() and not target.is_symlink():
-            missing[target] = files
-            print(f"Missing: {target}")
+            states[name] = "missing"
         elif snapshot(target) == files:
-            print(f"Unchanged: {target}")
+            states[name] = "unchanged"
         elif name == "qrl" and args.migrate_qrl and matches_legacy(target):
             legacy = target
-            missing[target] = files
+            states[name] = "legacy"
         else:
-            conflict = True
-            print(f"Conflict: {target}", file=sys.stderr)
-    if conflict or args.check:
-        return int(conflict or bool(missing))
+            states[name] = "conflict"
+    if "conflict" in states.values():
+        return "conflict"
+    if all(state == "unchanged" for state in states.values()):
+        return "current"
+    if args.check:
+        return "missing"
     if legacy:
         parent = dest.resolve().parent
         if parent == dest.resolve():
@@ -80,20 +76,54 @@ def main():
         backup = parent / "qrl-backup-v1.0.0"
         backup.mkdir(mode=0o700)  # An existing backup blocks migration before any skill changes.
         legacy.rename(backup / "qrl")
-        print(f"Backed up: {backup / 'qrl'}")
-    for target, files in missing.items():
+        report["backup"] = str(backup / "qrl")
+    for name, files in sources.items():
+        if states[name] == "unchanged":
+            continue
+        target = dest / name
         target.mkdir(parents=True)
         for relative, data in files.items():
             path = target / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open("xb") as stream:
                 stream.write(data)
-        print(f"Installed: {target}")
-    return 0
+        states[name] = "installed"
+    for name, files in sources.items():
+        if snapshot(dest / name) != files:
+            states[name] = "conflict"
+            raise ValueError(f"Verification failed: {dest / name}")
+    return "installed"
+
+
+def main():
+    default = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "skills"
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--dest", type=Path, default=default, help="Skills directory (default: CODEX_HOME/skills)")
+    cli.add_argument("--json", action="store_true", help="Print one machine-readable result to stdout")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Compare only, exit 1 if missing or different")
+    mode.add_argument("--migrate-qrl", action="store_true",
+                      help="Back up pristine QRL 1.0.0 beside the skills directory and install QARL")
+    args = cli.parse_args()
+    report = {"mode": "check" if args.check else "install", "destination": str(args.dest), "skills": {}}
+    try:
+        dest = args.dest.expanduser().absolute()
+        report["destination"] = str(dest)
+        report["status"] = install(dest, args, report)
+    except (OSError, ValueError, RuntimeError) as error:
+        report.update(status="error", error=str(error))
+    if args.json:
+        print(json.dumps(report))
+    else:
+        if "backup" in report:
+            print(f"Backed up: {report['backup']}")
+        for name, state in report["skills"].items():
+            stream = sys.stderr if state == "conflict" else sys.stdout
+            print(f"{state.title()}: {Path(report['destination']) / name}", file=stream)
+        if "error" in report:
+            print(f"Cannot install QARL: {report['error']}", file=sys.stderr)
+    return int(report["status"] not in {"installed", "current"})
 
 
 if __name__ == "__main__":
-    try:
-        sys.exit(main())
-    except (OSError, ValueError) as error:
-        sys.exit(f"Cannot install QARL: {error}")
+    sys.exit(main())

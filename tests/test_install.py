@@ -1,5 +1,6 @@
 """Exercise the CLI against disposable source and destination trees."""
 from hashlib import sha256
+import json
 import os
 from pathlib import Path
 import re
@@ -32,6 +33,70 @@ class InstallTest(unittest.TestCase):
         result = subprocess.run([sys.executable, self.script, *args], env=env,
                                 cwd=self.root, capture_output=True, text=True)
         self.assertEqual(result.returncode, status, result.stdout + result.stderr)
+        return result
+
+    def report(self, *args, status=0):
+        result = self.invoke("--dest", self.dest, "--json", *args, status=status)
+        self.assertEqual(result.stderr, "")
+        return json.loads(result.stdout)
+
+    def test_json_check_install_and_repeat(self):
+        self.dest = self.root / "사용자 폴더" / "skills"
+        missing = self.report("--check", status=1)
+        self.assertEqual(missing["mode"], "check")
+        self.assertEqual(missing["status"], "missing")
+        self.assertEqual(missing["destination"], str(self.dest))
+        self.assertEqual(set(missing["skills"]), {"qarl", "qrl", "paper-workflow", "paper-figures"})
+        self.assertEqual(set(missing["skills"].values()), {"missing"})
+        self.assertFalse(self.dest.parent.exists())
+        installed = self.report()
+        self.assertEqual(installed["mode"], "install")
+        self.assertEqual(installed["status"], "installed")
+        self.assertEqual(set(installed["skills"].values()), {"installed"})
+        for flags in [(), ("--check",)]:
+            report = self.report(*flags)
+            self.assertEqual(report["status"], "current")
+            self.assertEqual(set(report["skills"].values()), {"unchanged"})
+
+    def test_json_conflict_blocks_missing_skills(self):
+        self.dest.mkdir()
+        shutil.copytree(self.src / "qarl", self.dest / "qarl")
+        other = self.dest / "paper-figures"
+        other.mkdir()
+        (other / "SKILL.md").write_text("local")
+        for flags in [(), ("--check",)]:
+            report = self.report(*flags, status=1)
+            self.assertEqual(report["status"], "conflict")
+            self.assertEqual(report["skills"], {"qarl": "unchanged", "qrl": "missing",
+                                                "paper-workflow": "missing", "paper-figures": "conflict"})
+            self.assertFalse((self.dest / "qrl").exists())
+            self.assertEqual((other / "SKILL.md").read_text(), "local")
+        shutil.rmtree(other)
+        report = self.report()
+        self.assertEqual(report["skills"]["qarl"], "unchanged")
+        self.assertEqual(report["skills"]["qrl"], "installed")
+        self.assertEqual(self.report("--check")["status"], "current")
+
+    def test_json_invalid_source_and_destination(self):
+        self.dest.write_text("local")
+        report = self.report(status=1)
+        self.assertEqual(report["status"], "error")
+        self.assertIn("destination", report["error"])
+        self.assertEqual(self.dest.read_text(), "local")
+        self.dest.unlink()
+        (self.src / "paper-figures/SKILL.md").unlink()
+        report = self.report(status=1)
+        self.assertEqual(report["status"], "error")
+        self.assertIn("SKILL.md", report["error"])
+        self.assertFalse(self.dest.exists())
+
+    def test_json_legacy_backup(self):
+        old, backup = self.legacy_fixture()
+        report = self.report("--migrate-qrl")
+        self.assertEqual(report["status"], "installed")
+        self.assertEqual(Path(report["backup"]), (backup / "qrl").resolve())
+        self.assertEqual((Path(report["backup"]) / "SKILL.md").read_bytes(), b"old")
+        self.assertEqual((old / "SKILL.md").read_text(), "qrl")
 
     def test_check_install_and_repeat(self):
         cache = self.src / "qrl/__pycache__"
