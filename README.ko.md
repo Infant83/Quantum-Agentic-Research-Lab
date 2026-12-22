@@ -22,6 +22,8 @@ python3 tools/install.py --json
 
 설치기가 복사한 파일을 원본과 대조합니다. 설치 상태만 확인하려면 `python3 tools/install.py --check --json`을 실행하세요.
 
+플러그인으로 사용하려면 [로컬 Codex 플러그인 설치](INSTALL.md#codex-plugin-alternative) 또는 [Claude 플러그인 설치](INSTALL.md#claude-plugin)를 따르세요. 같은 네 스킬을 포함합니다. 스킬이 중복 표시되지 않도록 설치 방식은 하나만 선택하세요.
+
 ## 사용법
 
 Codex에서 연구 폴더를 열고 필요한 일을 요청하세요.

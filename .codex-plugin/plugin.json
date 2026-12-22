@@ -1,0 +1,24 @@
+{
+  "name": "qarl",
+  "version": "1.2.1",
+  "description": "Research planning, evidence checks, scientific figures and manuscript writing for Codex agents.",
+  "author": {
+    "name": "Infant83",
+    "url": "https://github.com/Infant83"
+  },
+  "homepage": "https://github.com/Infant83/Quantum-Agentic-Research-Lab",
+  "repository": "https://github.com/Infant83/Quantum-Agentic-Research-Lab",
+  "keywords": [
+    "research",
+    "paper-writing",
+    "scientific-figures",
+    "evidence"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Quantum Agentic Research Lab",
+    "shortDescription": "Plan studies and write evidence-backed papers",
+    "developerName": "Infant83",
+    "category": "Productivity"
+  }
+}

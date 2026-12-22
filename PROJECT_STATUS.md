@@ -1,5 +1,16 @@
 # Quantum Agentic Research Lab 1.2.1
 
+2026-12-22 · Claude 플러그인
+
+- 기존 네 스킬을 그대로 묶는 `.claude-plugin/plugin.json`과 마켓플레이스 `qarl-lab`을 추가했다. [설치 안내](INSTALL.md#claude-plugin)에 Claude Code 로컬 등록과 Claude 계정 추가 절차를 정리했다.
+- `claude plugin validate`를 통과했다. 아이콘 없음 경고는 공개 디렉터리 제출에만 해당한다. 격리한 설정 폴더에서 로컬 마켓플레이스 등록·설치와 네 스킬 인식을 확인했다. Claude 앱의 마켓플레이스 추가와 새 대화의 스킬 호출은 확인 범위 밖이다.
+
+2026-12-22 · Codex 플러그인 기여
+
+- 기존 네 스킬을 그대로 묶는 루트 `plugin.json`, Codex 호환 매니페스트와 저장소용 로컬 마켓플레이스를 추가했다. 기존 Python 설치 방식도 유지한다.
+- 독립된 임시 `CODEX_HOME`에서 CLI 등록·설치·활성 상태를 확인했다. 파일 설치 확인과 실제 대화의 스킬 인식은 구별한다. 데스크톱 UI, 새 대화의 카탈로그 인식과 공개 디렉터리 배포는 확인 범위 밖이다.
+- 다음 유지 관리자는 [플러그인 설치 안내](INSTALL.md#codex-plugin-alternative)에 따라 기존 스킬과 중복되지 않는 설치 방식을 선택한다. 연구 예제와 설치 스킬의 내용은 변경하지 않았다.
+
 2026-12-20 · 설치와 첫 사용
 
 - [English](README.md)와 [한국어](README.ko.md)에서 설치, 연구 요청, 예제 순서로 소개한다. 예제 논문과 계산은 각 예제 폴더에서 관리한다.
