@@ -49,6 +49,19 @@ class PortableTests(unittest.TestCase):
                          json.loads((self.folder / "paper v1/claims.json").read_text()))
         self.invoke(ROOT / "tools/install.py", "--check")
 
+    def test_figure_context_is_shared_across_installed_entry_points(self):
+        guide = self.skills / "paper-figures/references/context.md"
+        self.assertEqual(guide.read_bytes(), (ROOT / "skills" / guide.relative_to(self.skills)).read_bytes())
+        for doc in ("qarl/SKILL.md", "qarl/references/research-talks.md",
+                    "paper-workflow/SKILL.md", "paper-figures/SKILL.md"):
+            source = self.skills / doc
+            links = re.findall(r"\]\(([^)]+)\)", source.read_text(encoding="utf-8"))
+            local = [(source.parent / link.split("#")[0]).resolve() for link in links
+                     if not link.startswith(("https://", "#"))]
+            self.assertIn(guide, local, doc)
+            for target in local:
+                self.assertTrue(target.is_relative_to(self.skills) and target.is_file(), target)
+
     def test_installed_formal_example_requires_both_provers(self):
         guide = self.skills / "paper-workflow/references/check-paper.md"
         entry = json.loads(guide.read_text(encoding="utf-8").split("```json\n")[1].split("```")[0])
