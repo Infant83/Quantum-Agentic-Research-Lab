@@ -1,0 +1,16 @@
+{
+  "name": "qarl-lab",
+  "description": "Quantum Agentic Research Lab (QARL) skills for Claude.",
+  "owner": {
+    "name": "Infant83",
+    "url": "https://github.com/Infant83"
+  },
+  "plugins": [
+    {
+      "name": "qarl",
+      "source": "./",
+      "description": "Plan studies and write evidence-backed papers, figures and research talks.",
+      "category": "productivity"
+    }
+  ]
+}

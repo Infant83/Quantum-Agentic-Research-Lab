@@ -22,7 +22,7 @@ python3 tools/install.py --json
 
 The installer verifies the files it writes. Run `python3 tools/install.py --check --json` for a read-only check.
 
-Prefer a plugin? The checkout also bundles all four skills as a [local Codex plugin](INSTALL.md#codex-plugin-alternative). Choose one installation method to avoid duplicate skill entries.
+Prefer a plugin? The checkout also bundles all four skills as a [local Codex plugin](INSTALL.md#codex-plugin-alternative) and a [Claude plugin](INSTALL.md#claude-plugin). Choose one installation method to avoid duplicate skill entries.
 
 ## Use QARL
 

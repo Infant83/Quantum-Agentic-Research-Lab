@@ -1,0 +1,17 @@
+{
+  "name": "qarl",
+  "displayName": "Quantum Agentic Research Lab",
+  "description": "Research planning, evidence checks, scientific figures and manuscript writing for Claude agents.",
+  "author": {
+    "name": "Infant83",
+    "url": "https://github.com/Infant83"
+  },
+  "homepage": "https://github.com/Infant83/Quantum-Agentic-Research-Lab",
+  "repository": "https://github.com/Infant83/Quantum-Agentic-Research-Lab",
+  "keywords": [
+    "research",
+    "paper-writing",
+    "scientific-figures",
+    "evidence"
+  ]
+}
