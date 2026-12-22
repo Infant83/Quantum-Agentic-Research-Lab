@@ -1,4 +1,8 @@
-# Quantum Agentic Research Lab 1.3.1
+# Quantum Agentic Research Lab 1.3.2
+
+2026-12-23 · 논증과 근거 선택
+
+- [연구 표준](skills/qarl/references/standard.md)과 원고·발표·도판 지침에서 검증 기록과 독자에게 필요한 논증을 구분한다. 동시 통과 수와 평면 회전 사례로 추론에 필요한 조건을 점검한다.
 
 2026-12-23 · 도판의 용도와 출처
 

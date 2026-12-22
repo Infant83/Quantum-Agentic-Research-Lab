@@ -17,7 +17,7 @@ Keep an accurate, legible figure when a new caption, headline, spoken cue or sur
 
 - Identify the reader's question, the supporting equation or data source, the independent unit and the claim the panel can support. For revisions inspect the existing source, caption, rendered plate and placement before deciding what to keep.
 - For new plots prefer Matplotlib for measured and simulated results and LaTeX/TikZ for mechanisms, topology, geometry and aligned drive traces. Respect existing scientific tools. Draw scientific marks directly from values. Keep decorative elements and slide headlines out of manuscript panels. Never reconstruct data by generative image editing.
-- Keep variables, units, typography and the meaning of repeated encodings stable. Change the kind of plot, annotation and amount of color with the question. Do not impose a branded palette or rotate colors merely to create variety. A monochrome mechanism, hatched comparison, sparse colored data plot and annotated count matrix can coexist. Let captions do the prose work.
+- Keep variables, units and encodings stable. Test what each panel adds by hiding it. Keep comparisons, exceptions and uncertainty that change interpretation. Use the caption to explain how to read the evidence and the text to develop the inference. Avoid repeating the same inventory of values in both.
 - [Figure choices and checks](references/choices.md) gives worked decisions for topology, distributions, repeated observations, conditional counts and crowded marks. Consult the relevant parts when choosing or auditing a panel.
 
 ## Preserve meaning

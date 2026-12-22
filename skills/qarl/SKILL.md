@@ -9,7 +9,9 @@ Recognize “QARL 표준으로 …” and “퀄로 …” in a research context
 
 ## Coordinate the work
 
-For a multi-part request, identify the question, claims, source versions and the requested deliverables. Split independent evidence review, numerical or formal checks and figure design when useful. Give each reviewer the relevant evidence and a concrete check, without prescribing the verdict. Reconcile conflicting results before revising. Verify the revised claim in the abstract, text, caption and final page. Report what changed and what still cannot be established. For a narrow task, perform just the relevant checks. Distinguish independent review from a single-agent self-check.
+For a multi-part request, identify the question, claims, sources and deliverables. Split independent checks when useful. Give reviewers evidence and a question without prescribing the verdict. Reconcile disagreements. Distinguish independent review from self-checks.
+
+**Build the argument one result at a time.** Work back from the exact question to the evidence needed to answer it. In the paper or talk, let each result supply the next inference. Carry forward the result and the conditions that matter. Keep detailed checks in the research record. Cut repetition, then read forward to catch missing steps, weaker substitutes for the requested result and conclusions that outrun the evidence.
 
 ## Select the work the user asked for
 
@@ -26,4 +28,4 @@ Report the precise claim, assumptions, artifacts and status of each tool. A file
 - **Typeset.** Read [typesetting](references/typesetting.md). Prefer the supplied venue class or original manuscript toolchain. With no template, [the LaTeX note](assets/article.tex) is a worked example, never a source of study results. Rebuild references, inspect the log and rendered pages. Provide the editable source and PDF when requested. Keep textual claims unchanged in layout-only work.
 - **Review.** Follow a central sentence backwards to its evidence. Attempt to falsify the interpretation. Record the location, issue, consequence, fix and recheck. Distinguish self-review from an independent reviewer. Review-only work preserves the files.
 
-Combine only the relevant stages. For a full study, align the design first, parallelize independent checks, then reconcile the ledger with the final text, captions and proofs. Report files, decisions, checks actually run and remaining limits. A structural check cannot certify findings or authorize submission. Use only the external actions the user has authorized.
+Use the relevant stages. Reconcile the evidence record with the abstract, text, captions and proofs. Lead the handoff with the finding and material limits. Link supporting records as needed. A structural check cannot certify findings or authorize submission. Use only authorized external actions.
