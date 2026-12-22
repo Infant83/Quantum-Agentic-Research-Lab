@@ -8,6 +8,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PluginTests(unittest.TestCase):
+    def test_plugin_and_standalone_license_scope(self):
+        license_text = (ROOT / "LICENSE").read_bytes()
+        self.assertTrue(license_text.startswith(b"MIT License"))
+        for path in ("plugin.json", ".codex-plugin/plugin.json", ".claude-plugin/plugin.json"):
+            self.assertEqual(json.loads((ROOT / path).read_text())["license"], "MIT")
+        for name in ("qarl", "qrl", "paper-workflow", "paper-figures"):
+            skill = ROOT / "skills" / name
+            self.assertEqual((skill / "LICENSE").read_bytes(), license_text)
+            if name != "qrl":
+                self.assertTrue((skill / "NOTICE.md").is_file())
+        self.assertIn("examples/", (ROOT / "LICENSING.md").read_text())
+
     def test_marketplace_and_manifests_resolve_same_bundle(self):
         catalog = json.loads((ROOT / '.agents/plugins/marketplace.json').read_text())
         entry, = catalog['plugins']

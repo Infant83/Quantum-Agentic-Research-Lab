@@ -1,5 +1,11 @@
 # QARL 유지 관리
 
+## 1.3.0 · 2026-12-23
+
+배포 ZIP에서 숨김 마켓플레이스 폴더, 각 스킬의 라이선스와 배포 목록을 검사한다. 임시 설정에서 두 플러그인을 각각 설치하고 네 스킬이 보이는지 확인한다. Claude Code의 `plugin validate . --profile directory`는 디렉터리 제출 전 로컬 검사다. 공개 디렉터리 등록이나 승인 여부는 별도로 다룬다.
+
+[설치 안내](../INSTALL.md#optional-lean-and-rocq-checks)의 두 실행을 비교한다. 본문은 `LINKS_ONLY`, 부록 C102·C103은 두 도구 실행 후에만 `PROVED_FOR_SPEC`이다. 이전 스킬의 내용이 달라지므로 독립 설치에서는 기존 사본을 보존한 뒤 갱신한다.
+
 ## Codex 플러그인 · 2026-12-22
 
 - [설치 안내](../INSTALL.md#codex-plugin-alternative)의 세 CLI 명령은 새 임시 `CODEX_HOME`에서 실행한다. 설치 경로에 네 스킬이 있고 원본과 일치하는지 대조한다. 일반 사용자 설정을 시험에 사용하지 않는다.

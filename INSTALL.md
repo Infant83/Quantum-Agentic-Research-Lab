@@ -4,10 +4,10 @@ Install once per user. For Claude Code and the Claude app, see [Claude plugin](#
 
 ## Agent instructions
 
-1. Reuse the requested checkout of `Infant83/Quantum-Agentic-Research-Lab`. For a first install, clone it into a new directory with an account that has access. Keep the checkout separate from the user's research files.
+1. Reuse the requested checkout of `Infant83/Quantum-Agentic-Research-Lab`. For a first install, clone the public repository into a new directory. No GitHub login is needed. Keep the checkout separate from research files.
 
    ```sh
-   gh repo clone Infant83/Quantum-Agentic-Research-Lab
+   git clone https://github.com/Infant83/Quantum-Agentic-Research-Lab.git
    cd Quantum-Agentic-Research-Lab
    ```
 
@@ -43,7 +43,24 @@ Omit `--json` for plain text. For a trial install, use `--dest` with an empty di
 
 Run the read-only check against the desired checkout. If a skill differs, compare it with a separate trial installation and preserve local changes before upgrading. A normal install never replaces a differing skill.
 
+For a reviewed upgrade, move the previous four skill directories together to a fresh backup outside all discovery paths. Run the installer and its read-only check. Keep the backup until you have reconciled local edits. A new file such as `LICENSE` also makes the file comparison report a conflict.
+
 For an explicitly requested migration from pristine QRL v1.0.0, use `python3 tools/install.py --migrate-qrl --json`. It backs up the original under `qrl-backup-v1.0.0/qrl` beside the skills directory. Local edits or an existing backup block the migration.
+
+## Optional Lean and Rocq checks
+
+Use both provers when the user requests a proof or a conclusion depends on a mathematical guarantee. The agent first identifies the assumptions and statement. The bundled checker runs both tools only for claims marked `"kind": "formal"` in `links.json`. It accepts comparisons of integer sums with `<=`, `<` or `=`. For real analysis or matrix identities, use the study's own Lean and Rocq developments. Reproduce empirical and numerical results separately.
+
+Install Lean 4 and Node.js separately. Set `LEAN_BIN` to the actual Lean executable if needed and `ROCQ_VSIX` to a local copy of [coq-lsp 0.2.4](https://open-vsx.org/api/ejgallego/coq-lsp/0.2.4/file/ejgallego.coq-lsp-0.2.4.vsix). The checker verifies the [pinned digest](docs/REPRODUCE.md) and runs the bundled Rocq 9.1.0 WebAssembly worker through Node. The checker never downloads a prover. The Python installer does not install proof tools.
+
+To try the two modes from a checkout, use fresh output directories.
+
+```sh
+python3 -B tools/review.py examples/elephant --verify examples/elephant/claims.json --out .build/links-01
+python3 -B tools/review.py examples/elephant-check --out .build/proofs-01
+```
+
+The first run should report `LINKS_ONLY`. The second should report `PROVED_FOR_SPEC` for C102 and C103. Inspect `review.json` for each requested ID, both tool statuses and the rejected false control. Missing tools or failed checks leave the proof incomplete. Even a successful proof only covers the stated implications. See the [study workflow](skills/paper-workflow/references/check-paper.md) for the input format and replay command.
 
 ## Codex plugin alternative
 
@@ -69,7 +86,7 @@ For a disposable CLI rehearsal, set `CODEX_HOME` to a new temporary directory fo
 
 `.claude-plugin/` lists the same four skills as a Claude plugin marketplace named `qarl-lab`, with the repository root as the plugin. `skills/` stays the single source. The Claude manifest has no `version`, so installs from the repository follow each commit. No MCP server, hooks or credentials are bundled.
 
-Choose one source per Claude Code installation: the local marketplace below, or the plugin your Claude account syncs. Installing both shows duplicate skills.
+Choose one source per Claude Code installation to avoid duplicates. To [install from GitHub](https://code.claude.com/docs/en/plugins/install) in one step, run `/plugin install qarl --marketplace Infant83/Quantum-Agentic-Research-Lab` in Claude Code. The local checkout and account options below are alternatives.
 
 ### Claude Code on this machine
 

@@ -1,5 +1,6 @@
 {
   "name": "qarl",
+  "license": "MIT",
   "displayName": "Quantum Agentic Research Lab",
   "description": "Research planning, evidence checks, scientific figures and manuscript writing for Claude agents.",
   "author": {

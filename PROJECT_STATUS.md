@@ -1,4 +1,10 @@
-# Quantum Agentic Research Lab 1.2.1
+# Quantum Agentic Research Lab 1.3.0
+
+2026-12-23 · 공개 설치와 선택적 수학 검증
+
+- GitHub 로그인 없이 HTTPS로 복제한다. Codex 독립 스킬, Codex 플러그인, Claude 플러그인은 같은 스킬 원본을 참조한다. 같은 클라이언트에 중복 설치하지 않는다.
+- 코드와 플러그인, 공통 스킬에 [MIT](LICENSE)를 적용한다. 예제와 논문은 [적용 범위](LICENSING.md)에서 제외한다.
+- [공통 검증 지침](skills/paper-workflow/references/check-paper.md)은 핵심 결론에 수학적 보장이 필요한 경우와 명시적인 증명 요청을 구분해 다룬다. 증명기 실행과 근거 대조의 판정 기준은 그대로 유지한다.
 
 2026-12-22 · Claude 플러그인
 
