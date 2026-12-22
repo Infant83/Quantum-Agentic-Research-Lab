@@ -1,5 +1,11 @@
 # QARL 유지 관리
 
+## Codex 플러그인 · 2026-12-22
+
+- [설치 안내](../INSTALL.md#codex-plugin-alternative)의 세 CLI 명령은 새 임시 `CODEX_HOME`에서 실행한다. 설치 경로에 네 스킬이 있고 원본과 일치하는지 대조한다. 일반 사용자 설정을 시험에 사용하지 않는다.
+- `tests/test_plugin.py`는 마켓플레이스와 두 매니페스트의 연결, 네 스킬의 구성과 상대 참조를 검사한다. 전체 unittest도 실행한다. 이 변경은 예제 소스·도판·PDF를 바꾸지 않으므로 조판 재생성은 하지 않았다.
+- 원본 저장소는 `Infant83/Quantum-Agentic-Research-Lab`, 기여 계정은 `Infant83Classiq`이다. 새 대화의 스킬 인식과 데스크톱 UI는 별도로 확인해야 한다.
+
 1. [연구 표준](../skills/qarl/references/standard.md)과 [설계서](../skills/qarl/assets/protocol.md)를 기준으로 변경 범위를 정한다. 1.2에는 연구 발표와 원고 검증기까지 포함한다.
 2. 저장소에서 `python3 -m unittest discover -s tests -v`와 `python3 tools/install.py --dest .build/test-user/skills`를 실행해 새 폴더에서 시험한다. 같은 대상에 `--check`로 설치를 대조한다.
 3. [재현 절차](REPRODUCE.md)에 따라 예제와 가이드를 빌드한다. [한글 도판](../examples/three-site/README.md)의 텍스트, 흑백, 캡션을 따로 본다. 실험은 수행하지 않은 상태다. 형식 검증은 산술 예제에 한정했다.

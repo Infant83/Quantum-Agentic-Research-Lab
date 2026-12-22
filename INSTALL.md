@@ -44,3 +44,23 @@ Omit `--json` for plain text. For a trial install, use `--dest` with an empty di
 Run the read-only check against the desired checkout. If a skill differs, compare it with a separate trial installation and preserve local changes before upgrading. A normal install never replaces a differing skill.
 
 For an explicitly requested migration from pristine QRL v1.0.0, use `python3 tools/install.py --migrate-qrl --json`. It backs up the original under `qrl-backup-v1.0.0/qrl` beside the skills directory. Local edits or an existing backup block the migration.
+
+## Codex plugin alternative
+
+The root `plugin.json` packages the same four skills using the portable Agent Plugins format. `.codex-plugin/plugin.json` supports Codex clients that use the compatibility format. The repository marketplace points to this checkout; it does not publish the plugin to the public directory. See the [OpenAI packaging guide](https://developers.openai.com/plugins/build/plugins).
+
+Choose either the standalone skill installer above or the plugin. Preserve any existing standalone skills before deciding to switch; plugin installation does not migrate or compare them.
+
+With a Codex CLI that provides `codex plugin add`, run from this checkout:
+
+```sh
+codex plugin marketplace add . --json
+codex plugin add qarl@qarl-local --json
+codex plugin list --marketplace qarl-local --json
+```
+
+Check that the list reports `qarl@qarl-local` as installed and enabled. Start a new Codex session in the study folder and verify its skill catalog contains the plugin's `qarl`, `qrl`, `paper-workflow` and `paper-figures` entries. Use the names shown by that client. No MCP server or credentials are bundled; proof and typesetting tools remain optional external dependencies.
+
+The local marketplace uses the checkout's absolute location after registration. Keep the checkout in place. Codex loads a cached copy, so source edits alone do not establish that an installed plugin is current. Follow the client's refresh workflow and inspect the resulting cache before reporting an update. The Python installer's `--check` compares standalone skills only.
+
+For a disposable CLI rehearsal, set `CODEX_HOME` to a new temporary directory for all three commands. This leaves the user's normal plugin configuration unchanged. Verify the four cached skill directories against `skills/` as well as the CLI's enabled state. Desktop plugin discovery and scientific validation require their own checks.
