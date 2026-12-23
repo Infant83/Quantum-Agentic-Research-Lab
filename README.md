@@ -45,6 +45,6 @@ Open your study folder. Use `$qarl` in Codex or `/qarl:qarl` with the Claude Cod
 - Reproduce the [calculation](examples/elephant/clearance.py) behind a two-page paper on [fitting an elephant into a refrigerator](examples/elephant/elephant.pdf).
 - [Check a mathematical argument](examples/article.pdf) against a [Lean and Rocq proof record](examples/example-proof.json).
 
-[Study template](skills/qarl/assets/protocol.md) · [Manuscript checks](skills/paper-workflow/references/check-paper.md) · [Figures](skills/paper-figures/SKILL.md) · [Talks](skills/qarl/references/research-talks.md) · [Reproduction guide (Korean)](docs/REPRODUCE.md)
+[Study template](skills/qarl/assets/protocol.md) · [Manuscript checks](skills/paper-workflow/references/check-paper.md) · [Supporting material](skills/paper-workflow/references/supporting-material.md) · [Figures](skills/paper-figures/SKILL.md) · [Talks](skills/qarl/references/research-talks.md) · [Reproduction guide (Korean)](docs/REPRODUCE.md)
 
 [Optional Lean and Rocq checks](INSTALL.md#optional-lean-and-rocq-checks) · [MIT for software and skills](LICENSE) · [Scope and exclusions](LICENSING.md)

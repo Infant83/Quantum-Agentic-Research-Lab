@@ -1,4 +1,4 @@
-# Quantum Agentic Research Lab 연구 표준 1.2
+# Quantum Agentic Research Lab 연구 표준
 
 QARL은 한국어로 **퀄**이라고 부른다. 연구자가 내린 판단의 근거를 독자가 추적할 수 있도록 기획, 집필, 도판, 조판을 연결한다. 연구가 끝나기 전에도 질문과 실패 조건, 수집 계획을 명료하게 남길 수 있다. 적용 범위는 사용자가 요청한 단계에 맞춘다.
 
@@ -37,7 +37,7 @@ QARL은 한국어로 **퀄**이라고 부른다. 연구자가 내린 판단의 �
 
 “왜 7개 이상인가?”에는 여기까지면 충분하다. “8개까지 보장할 수 있는가?”라면 [사례 I](../../paper-workflow/assets/demo/tables.csv)처럼 A에서만 1개, B에서만 2개가 탈락하면 정확히 7개가 남는다는 예를 보탠다. 같은 표본이라는 조건은 처음부터 필요하다. 이 조건을 빼면 두 집단이 아예 겹치지 않을 수도 있다.
 
-문장이나 그림을 가려 본다. 독자가 같은 근거로 같은 범위의 결론에 이르면 중복을 덜어낸다. 추론이 끊기면 빠진 이유를 복원한다. 반례·오차·가정이 판단을 바꾸면 결론 가까이에 둔다. 재현에 필요한 정보는 방법이나 부록에서 찾을 수 있게 한다. [집필 예문](../../paper-workflow/references/handbook.md)과 [분업 절차](../../paper-workflow/references/orchestration.md)를 참고한다.
+문장이나 그림을 가려 본다. 독자가 같은 근거로 같은 범위의 결론에 이르면 중복을 덜어낸다. 추론이 끊기면 빠진 이유를 복원한다. 반례·오차·가정이 판단을 바꾸면 결론 가까이에 둔다. 세부 계산과 재현 조건은 [독자가 확인할 정확한 위치](../../paper-workflow/references/supporting-material.md)로 연결한다. [집필 예문](../../paper-workflow/references/handbook.md)과 [분업 절차](../../paper-workflow/references/orchestration.md)를 참고한다.
 
 ## 그림과 조판에서 확인할 것
 

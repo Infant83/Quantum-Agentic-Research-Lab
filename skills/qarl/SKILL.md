@@ -13,6 +13,8 @@ For a multi-part request, identify the question, claims, sources and deliverable
 
 **Build the argument one result at a time.** Work back from the exact question to the evidence needed to answer it. In the paper or talk, let each result supply the next inference. Carry forward the result and the conditions that matter. Keep detailed checks in the research record. Cut repetition, then read forward to catch missing steps, weaker substitutes for the requested result and conclusions that outrun the evidence.
 
+For papers, talks and reviews that use citations, supplements or backup slides, follow [placing and tracing evidence](../paper-workflow/references/supporting-material.md). Keep the decisive comparison in the argument. Give the reader a precise route to supporting detail. Reuse the study's claim record across formats and check the copies the audience will receive.
+
 ## Select the work the user asked for
 
 **When to run Lean and Rocq.** During research, writing or substantive review, check whether a key conclusion depends on a theorem, a guaranteed bound, or an invariant. If it does, or if the user asks for a proof, follow the [proof selection guide](../paper-workflow/references/check-paper.md) without waiting for a tool name. Try both provers on the actual claim within the requested scope. For an existing proof, check the exact edition and rerun after changes to its statement, premises or inputs. Preserve originals during review. Routine editing and slide layout do not require a new proof.

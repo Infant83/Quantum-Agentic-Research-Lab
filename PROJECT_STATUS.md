@@ -1,4 +1,8 @@
-# Quantum Agentic Research Lab 1.3.2
+# Quantum Agentic Research Lab 1.3.3
+
+2026-12-23 · 논문과 발표의 근거 연결
+
+- [보충자료 안내](skills/paper-workflow/references/supporting-material.md)로 원고, 발표, 도판과 조판을 연결했다. 기존 주장 기록에 독자가 찾아갈 위치를 남기고 수치표가 바뀌면 해당 결과를 인용한 자료도 점검한다. 공개 사례는 원문으로 연결하고 계산 예문에는 구성한 값을 썼다.
 
 2026-12-23 · 논증과 근거 선택
 

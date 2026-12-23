@@ -22,7 +22,7 @@ Keep an accurate, legible figure when a new caption, headline, spoken cue or sur
 
 ## Preserve meaning
 
-- Trace quantities to the active project's inputs. Check row and group counts, denominators, units, time order, joins, missing values, sign conventions and thresholds. Distinguish measurement, exact-model evaluation, fit, theoretical bound and illustration. Keep independent cases separate from nested repeats. Never use example values in the user's results.
+- When a panel appears in multiple outputs, [trace the shared evidence](../paper-workflow/references/supporting-material.md) through the caption, slides and supporting files. Check any embedded chart data against the same source. Trace quantities to the active project's inputs. Check row and group counts, denominators, units, time order, joins, missing values, sign conventions and thresholds. Distinguish measurement, exact-model evaluation, fit, theoretical bound and illustration. Keep independent cases separate from nested repeats. Never use example values in the user's results.
 - Compare recomputed plot values to the reported statistics. Replay uncertainty with the original independent unit, pairing, estimator, order, seed and draws when available. If only summary values exist, draw the summary with provenance. Do not fabricate a distribution, trace or extra precision. If evidence is missing, produce only a labeled schematic or available subset and identify what remains unverified.
 - Check overlapping coordinates at plotted precision. Use counts, a separate view or multiplicity-aware symbols. Avoid shifts across a decision boundary. Report close calls using unrounded comparisons and enough caption precision. State what a line interpolates and where the model applies.
 

@@ -1,5 +1,9 @@
 # QARL 유지 관리
 
+## 1.3.3 · 2026-12-23
+
+[공통 지침](../skills/paper-workflow/references/supporting-material.md)의 예시를 격리 설치에서 대조한다. 입력 행 누락과 보충자료 또는 발표만 바뀐 경우를 따로 검사한다. 파일이 일치해도 독자가 올바른 판본의 표를 찾을 수 있는지, 그 표로부터 결론이 나오는지 따로 읽는다. 실제 연구 자료와 검토용 배포본은 각 연구의 관리 범위에 둔다.
+
 ## 1.3.2 · 2026-12-23
 
 [연구 표준](../skills/qarl/references/standard.md)의 7개 보장과 8개 보장 불가에 각각 어떤 근거가 필요한지 확인한다. [발표 예문](../skills/qarl/references/research-talks.md)의 두 길이는 평면 모형의 배치와 반 바퀴 회전 결과에 대조한다.

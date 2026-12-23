@@ -45,6 +45,6 @@ python3 tools/install.py --json
 - 두 쪽짜리 논문 [코끼리를 냉장고에 넣는 법](examples/elephant/elephant.pdf)의 [계산 재현하기](examples/elephant/README.md)
 - [수학 노트](examples/article.pdf)의 정수 명제와 [Lean·Rocq 검증 기록](examples/example-proof.json) 대조하기
 
-[연구 설계서](skills/qarl/assets/protocol.md) · [원고 검증](docs/paper-verification-ko.md) · [도판 제작](skills/paper-figures/SKILL.md) · [행사별 발표 준비](docs/research-talks-ko.md) · [예제 재현](docs/REPRODUCE.md)
+[연구 설계서](skills/qarl/assets/protocol.md) · [원고 검증](docs/paper-verification-ko.md) · [근거와 보충자료](skills/paper-workflow/references/supporting-material.md) · [도판 제작](skills/paper-figures/SKILL.md) · [행사별 발표 준비](docs/research-talks-ko.md) · [예제 재현](docs/REPRODUCE.md)
 
 [Lean·Rocq 실행 조건](skills/paper-workflow/references/check-paper.md) · [도구와 스킬의 MIT 라이선스](LICENSE) · [공개 예제·논문 등 제외 범위](LICENSING.md)
